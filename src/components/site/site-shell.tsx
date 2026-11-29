@@ -1,0 +1,252 @@
+import { useState, type ReactNode } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { ArrowDownRight, ArrowRight, Menu, MessageCircle, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import scaleAssetsMark from "@/assets/scale-assets-mark.png";
+import { formattedWhatsAppNumber, projectImageAlt, projects, whatsappUrl } from "@/data/site";
+
+const navigation = [
+  { label: "Home", to: "/" },
+  { label: "About us", to: "/about" },
+  { label: "Projects", to: "/projects" },
+  { label: "Expertise", to: "/expertise" },
+  { label: "Contact", to: "/contact" },
+] as const;
+
+export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="site-header">
+      <div className="site-container header-inner">
+        <Link className="brand-lockup" to="/" aria-label="Scale Assets home">
+          <img className="brand-mark" src={scaleAssetsMark} alt="" />
+          <span className="brand-copy">
+            <span className="brand-name">SCALE ASSET</span>
+            <span className="brand-caption">WHERE TIME MEETS LOCATION</span>
+          </span>
+        </Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navigation.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) => (isActive ? "nav-link nav-link-active" : "nav-link")}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <Button asChild variant="outline" className="header-cta">
+            <Link to="/contact">
+              Let’s discuss your project <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button
+            className="menu-toggle"
+            variant="ghost"
+            size="icon"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
+        </div>
+      </div>
+      {menuOpen ? (
+        <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+          {navigation.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="mobile-nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+              <ArrowDownRight aria-hidden="true" />
+            </Link>
+          ))}
+          <Button asChild className="mobile-nav-cta">
+            <Link to="/contact" onClick={() => setMenuOpen(false)}>
+              Let’s discuss your project
+            </Link>
+          </Button>
+        </nav>
+      ) : null}
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="site-container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <Link className="brand-lockup" to="/" aria-label="Scale Assets home">
+              <img className="brand-mark" src={scaleAssetsMark} alt="" />
+              <span className="brand-copy">
+                <span className="brand-name">SCALE ASSET</span>
+                <span className="brand-caption">WHERE TIME MEETS LOCATION</span>
+              </span>
+            </Link>
+            <p>Thoughtful development. Lasting value. Places built around possibility.</p>
+          </div>
+          <div className="footer-links">
+            <span className="eyebrow">Explore</span>
+            <Link to="/about">About us</Link>
+            <Link to="/projects">Our projects</Link>
+            <Link to="/expertise">Our expertise</Link>
+          </div>
+          <div className="footer-contact">
+            <span className="eyebrow">Start a conversation</span>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+              WhatsApp · {formattedWhatsAppNumber}
+            </a>
+            <span>Email address to be added</span>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Scale Asset</span>
+          <span>Project names, imagery, and statuses shown are editable sample content.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function WhatsAppButton() {
+  return (
+    <Button
+      asChild
+      variant="default"
+      className="whatsapp-float"
+      aria-label={`Chat with Scale Asset on WhatsApp at ${formattedWhatsAppNumber}`}
+    >
+      <a href={whatsappUrl} target="_blank" rel="noreferrer">
+        <MessageCircle aria-hidden="true" />
+        <span>WhatsApp</span>
+      </a>
+    </Button>
+  );
+}
+
+export function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <SiteHeader />
+      {children}
+      <SiteFooter />
+      <WhatsAppButton />
+    </>
+  );
+}
+
+export function PageHeading({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="page-heading">
+      <span className="eyebrow">{eyebrow}</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+}: {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+}) {
+  return (
+    <div className={`section-heading section-heading-${align}`}>
+      <span className="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {description ? <p>{description}</p> : null}
+    </div>
+  );
+}
+
+export function ProjectCard({ slug, compact = false }: { slug: string; compact?: boolean }) {
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) return null;
+
+  return (
+    <article className={`project-card${compact ? " project-card-compact" : ""}`}>
+      <Link
+        to={`/projects/${project.slug}`}
+        className="project-image-link"
+        aria-label={`View ${project.name}`}
+      >
+        <img src={project.image} alt={projectImageAlt} loading="lazy" />
+        <span className="project-open">
+          <ArrowRight aria-hidden="true" />
+        </span>
+      </Link>
+      <div className="project-card-info">
+        <div>
+          <span className="project-kicker">
+            {project.category} <span aria-hidden="true">/</span> {project.status}
+          </span>
+          <h3>
+            <Link to={`/projects/${project.slug}`}>{project.name}</Link>
+          </h3>
+          <p>{project.location}</p>
+        </div>
+        <Link
+          to={`/projects/${project.slug}`}
+          className="text-link"
+          aria-label={`Explore ${project.name}`}
+        >
+          Explore <ArrowRight aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export function ProjectGrid({ slugs, compact = false }: { slugs?: string[]; compact?: boolean }) {
+  const selected = slugs ? projects.filter((project) => slugs.includes(project.slug)) : projects;
+  return (
+    <div className={`project-grid${compact ? " project-grid-compact" : ""}`}>
+      {selected.map((project) => (
+        <ProjectCard key={project.slug} slug={project.slug} compact={compact} />
+      ))}
+    </div>
+  );
+}
+
+export function ContactBanner() {
+  return (
+    <section className="contact-banner">
+      <div className="site-container contact-banner-inner">
+        <div>
+          <span className="eyebrow">A considered next step</span>
+          <h2>Let’s build something meaningful together.</h2>
+        </div>
+        <Button asChild variant="secondary" className="eyebrow">
+          <Link to="/contact">
+            Get in touch <ArrowRight aria-hidden="true" />
+          </Link>
+        </Button>
+      </div>
+    </section>
+  );
+}
