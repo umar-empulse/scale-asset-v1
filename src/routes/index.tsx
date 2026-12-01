@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { ArrowRight, Check, Compass, Leaf, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  ArrowRight,
+  Check,
+  Compass,
+  Leaf,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  X,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
@@ -47,6 +56,7 @@ const heroSlides = [
 
 export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [showLeadForm, setShowLeadForm] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -55,6 +65,37 @@ export default function HomePage() {
 
     return () => clearInterval(interval);
   }, []);
+
+
+  function scrollToProjects() {
+    setShowLeadForm(false);
+
+    requestAnimationFrame(() => {
+      document.getElementById("projects-section")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  }
+
+  function handleLeadSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    scrollToProjects();
+  }
+
+  useEffect(() => {
+    if (!showLeadForm) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        scrollToProjects();
+      }
+    }
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [showLeadForm]);
 
   return (
     <SiteLayout>
@@ -84,10 +125,13 @@ export default function HomePage() {
               <p>Plots · Farm Lands · Commercial · Luxury Homes · Investment Properties</p>
 
               <div className="hero-actions">
-                <Button asChild variant="secondary" className="hero-primary">
-                  <Link to="/projects">
-                    Explore Properties <ArrowRight aria-hidden="true" />
-                  </Link>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="hero-primary"
+                  onClick={() => setShowLeadForm(true)}
+                >
+                  Explore Properties <ArrowRight aria-hidden="true" />
                 </Button>
 
                 <Button asChild variant="outline" className="hero-secondary">
@@ -178,7 +222,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="projects-section section-pad">
+        <section
+          id="projects-section"
+          className="projects-section section-pad"
+        >
           <div className="site-container">
             <div className="section-topline">
               <SectionHeading
@@ -308,6 +355,108 @@ export default function HomePage() {
         </section>
         <ContactBanner />
       </main>
+      {showLeadForm && (
+        <div
+          className="lead-modal-overlay"
+          onClick={scrollToProjects}
+        >
+          <div
+            className="lead-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lead-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="lead-modal-close"
+              onClick={scrollToProjects}
+              aria-label="Close enquiry form"
+            >
+              <X />
+            </button>
+
+            <span className="eyebrow">EXPLORE SCALE ASSET</span>
+
+            <h2 id="lead-modal-title">
+              Find a property that <em>fits your vision.</em>
+            </h2>
+
+            <p className="lead-modal-description">
+              Share a few details and discover property opportunities
+              that match your requirements.
+            </p>
+
+            <form onSubmit={handleLeadSubmit} className="lead-modal-form">
+              <div className="lead-form-field">
+                <label htmlFor="lead-name">Full name</label>
+                <input
+                  id="lead-name"
+                  name="name"
+                  type="text"
+                  placeholder="Enter your full name"
+                  autoComplete="name"
+                  required
+                />
+              </div>
+
+              <div className="lead-form-field">
+                <label htmlFor="lead-phone">Phone number</label>
+                <input
+                  id="lead-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+91"
+                  autoComplete="tel"
+                  required
+                />
+              </div>
+
+              <div className="lead-form-field">
+                <label htmlFor="lead-email">Email address</label>
+                <input
+                  id="lead-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              <div className="lead-form-field">
+                <label htmlFor="lead-interest">Property interest</label>
+                <select
+                  id="lead-interest"
+                  name="propertyInterest"
+                  defaultValue=""
+                  required
+                >
+                  <option value="" disabled>
+                    Select property type
+                  </option>
+                  <option>Residential Apartment</option>
+                  <option>Residential Sites</option>
+                  <option>Villa</option>
+                  <option>Villa Sites</option>
+                  <option>Commercial Property</option>
+                  <option>Commercial Land</option>
+                  <option>Farm Land</option>
+                  <option>Investment Property</option>
+                </select>
+              </div>
+
+              <Button type="submit" className="lead-submit-button">
+                Explore Properties <ArrowRight aria-hidden="true" />
+              </Button>
+
+              <p className="lead-privacy-note">
+                Your details will help us understand your property requirements.
+              </p>
+            </form>
+          </div>
+        </div>
+      )}
     </SiteLayout>
   );
 }
