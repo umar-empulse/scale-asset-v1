@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { formattedWhatsAppNumber, whatsappUrl } from "@/data/site";
+import { emailUrl, formattedWhatsAppNumber, whatsappUrl } from "@/data/site";
 import { PageHeading, SiteLayout } from "@/components/site/site-shell";
 
 export default function ContactPage() {
@@ -51,8 +51,12 @@ export default function ContactPage() {
               </a>
               <div className="contact-placeholder">
                 <span className="eyebrow">Additional details</span>
-                <p>sacleasset@gmail.com</p>
-                <p>Social channels to be added</p>
+                <p>
+                  <a className="contact-email-link" href={emailUrl}>
+                    {`scaleasset.realtors@gmail.com`}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </p>
               </div>
             </div>
             <form className="contact-form" onSubmit={handleSubmit}>

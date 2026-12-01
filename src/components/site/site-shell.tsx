@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import {
   ArrowDownRight,
   ArrowRight,
+  ArrowUpRight,
   Menu,
   MessageCircle,
   X,
@@ -11,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import scaleAssetsMark from "@/assets/scale-assets-mark.png";
 import {
+  emailUrl,
   formattedWhatsAppNumber,
   projectImageAlt,
   projects,
@@ -131,10 +133,10 @@ export function SiteFooter() {
             <a href={whatsappUrl} target="_blank" rel="noreferrer">
               WhatsApp · {formattedWhatsAppNumber}
             </a>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer">
-              WhatsApp · {formattedWhatsAppNumber}
+            <a className="footer-email-link" href={emailUrl}>
+              Email · scaleasset.realtors@gmail.com
+              <ArrowUpRight aria-hidden="true" />
             </a>
-            <span>sacleasset@gmail.com</span>
           </div>
         </div>
         <div className="footer-bottom">

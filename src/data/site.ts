@@ -119,5 +119,10 @@ export const whatsappUrl =
 
 export const formattedWhatsAppNumber = "+91 99459 57372";
 
+
 export const emailUrl =
-  "mailto:sacleasset@gmail.com?subject=Project%20Enquiry&body=Hello%20Scale%20Assets%2C%20I%20would%20like%20to%20discuss%20a%20project.";
+  `mailto:scaleasset.realtors@gmail.com?subject=${encodeURIComponent(
+    "Project Enquiry - Scale Asset"
+  )}&body=${encodeURIComponent(
+    "Hello Scale Asset Team,\n\nI would like to discuss a real estate project with you.\n\nProject Type:\nLocation:\nMessage:\n\nLooking forward to hearing from you.\n\nThank you."
+  )}`;

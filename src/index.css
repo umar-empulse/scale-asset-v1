@@ -1851,3 +1851,56 @@ img {
   color: #10120f;
   border-color: #c9a96e;
 }
+
+
+/* Contact page email highlight */
+.contact-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d6b477;
+  font-weight: 500;
+  text-decoration: underline;
+  transition: color 0.25s ease;
+  font-size: 1rem;
+}
+
+.contact-email-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s ease;
+}
+
+.contact-email-link:hover {
+  color: #f0d49b;
+}
+
+.contact-email-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Footer email highlight */
+.footer-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #d6b477 !important;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  font-size: 1rem;
+}
+
+.footer-email-link svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.footer-email-link:hover {
+  color: #f0d49b !important;
+}
+
+.footer-email-link:hover svg {
+  opacity: 1;
+}
