@@ -1,10 +1,21 @@
 import { useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ArrowDownRight, ArrowRight, Menu, MessageCircle, X } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  Menu,
+  MessageCircle,
+  X,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import scaleAssetsMark from "@/assets/scale-assets-mark.png";
-import { formattedWhatsAppNumber, projectImageAlt, projects, whatsappUrl } from "@/data/site";
+import {
+  formattedWhatsAppNumber,
+  projectImageAlt,
+  projects,
+  whatsappUrl,
+} from "@/data/site";
 
 const navigation = [
   { label: "Home", to: "/" },
@@ -32,7 +43,9 @@ export function SiteHeader() {
             <NavLink
               key={item.to}
               to={item.to}
-              className={({ isActive }) => (isActive ? "nav-link nav-link-active" : "nav-link")}
+              className={({ isActive }) =>
+                isActive ? "nav-link nav-link-active" : "nav-link"
+              }
             >
               {item.label}
             </NavLink>
@@ -58,7 +71,11 @@ export function SiteHeader() {
         </div>
       </div>
       {menuOpen ? (
-        <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+        <nav
+          className="mobile-nav"
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+        >
           {navigation.map((item) => (
             <Link
               key={item.to}
@@ -87,14 +104,21 @@ export function SiteFooter() {
       <div className="site-container">
         <div className="footer-top">
           <div className="footer-brand">
-            <Link className="brand-lockup" to="/" aria-label="Scale Assets home">
+            <Link
+              className="brand-lockup"
+              to="/"
+              aria-label="Scale Assets home"
+            >
               <img className="brand-mark" src={scaleAssetsMark} alt="" />
               <span className="brand-copy">
                 <span className="brand-name">SCALE ASSET</span>
                 <span className="brand-caption">WHERE TIME MEETS LOCATION</span>
               </span>
             </Link>
-            <p>Thoughtful development. Lasting value. Places built around possibility.</p>
+            <p>
+              Thoughtful development. Lasting value. Places built around
+              possibility.
+            </p>
           </div>
           <div className="footer-links">
             <span className="eyebrow">Explore</span>
@@ -107,12 +131,18 @@ export function SiteFooter() {
             <a href={whatsappUrl} target="_blank" rel="noreferrer">
               WhatsApp · {formattedWhatsAppNumber}
             </a>
-            <span>Email address to be added</span>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+              WhatsApp · {formattedWhatsAppNumber}
+            </a>
+            <span>sacleasset@gmail.com</span>
           </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Scale Asset</span>
-          <span>Project names, imagery, and statuses shown are editable sample content.</span>
+          <span>
+            Project names, imagery, and statuses shown are editable sample
+            content.
+          </span>
         </div>
       </div>
     </footer>
@@ -184,12 +214,20 @@ export function SectionHeading({
   );
 }
 
-export function ProjectCard({ slug, compact = false }: { slug: string; compact?: boolean }) {
+export function ProjectCard({
+  slug,
+  compact = false,
+}: {
+  slug: string;
+  compact?: boolean;
+}) {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return null;
 
   return (
-    <article className={`project-card${compact ? " project-card-compact" : ""}`}>
+    <article
+      className={`project-card${compact ? " project-card-compact" : ""}`}
+    >
       <Link
         to={`/projects/${project.slug}`}
         className="project-image-link"
@@ -203,7 +241,8 @@ export function ProjectCard({ slug, compact = false }: { slug: string; compact?:
       <div className="project-card-info">
         <div>
           <span className="project-kicker">
-            {project.category} <span aria-hidden="true">/</span> {project.status}
+            {project.category} <span aria-hidden="true">/</span>{" "}
+            {project.status}
           </span>
           <h3>
             <Link to={`/projects/${project.slug}`}>{project.name}</Link>
@@ -222,8 +261,16 @@ export function ProjectCard({ slug, compact = false }: { slug: string; compact?:
   );
 }
 
-export function ProjectGrid({ slugs, compact = false }: { slugs?: string[]; compact?: boolean }) {
-  const selected = slugs ? projects.filter((project) => slugs.includes(project.slug)) : projects;
+export function ProjectGrid({
+  slugs,
+  compact = false,
+}: {
+  slugs?: string[];
+  compact?: boolean;
+}) {
+  const selected = slugs
+    ? projects.filter((project) => slugs.includes(project.slug))
+    : projects;
   return (
     <div className={`project-grid${compact ? " project-grid-compact" : ""}`}>
       {selected.map((project) => (

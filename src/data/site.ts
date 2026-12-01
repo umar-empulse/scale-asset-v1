@@ -28,7 +28,11 @@ export const projects: Project[] = [
       "A sample residential development shaped around light, lasting materials, and a considered connection to its setting.",
     image: residencesImage,
     gallery: [residencesImage, interiorImage, heroImage],
-    highlights: ["Thoughtful site planning", "Natural materials", "Landscaped shared spaces"],
+    highlights: [
+      "Thoughtful site planning",
+      "Natural materials",
+      "Landscaped shared spaces",
+    ],
     specifications: [
       { label: "Project type", value: "Residential" },
       { label: "Status", value: "Ongoing — sample data" },
@@ -45,7 +49,11 @@ export const projects: Project[] = [
       "An illustrative private residence with quiet interiors, generous daylight, and a garden-led plan.",
     image: interiorImage,
     gallery: [interiorImage, heroImage, residencesImage],
-    highlights: ["Daylight-led interiors", "Indoor-outdoor living", "Warm, durable finishes"],
+    highlights: [
+      "Daylight-led interiors",
+      "Indoor-outdoor living",
+      "Warm, durable finishes",
+    ],
     specifications: [
       { label: "Project type", value: "Private residence" },
       { label: "Status", value: "Completed — sample data" },
@@ -62,7 +70,11 @@ export const projects: Project[] = [
       "A proposed collection of contemporary homes, presented here as editable sample portfolio content.",
     image: heroImage,
     gallery: [heroImage, residencesImage, interiorImage],
-    highlights: ["Calm architectural language", "Landscape integration", "Flexible living spaces"],
+    highlights: [
+      "Calm architectural language",
+      "Landscape integration",
+      "Flexible living spaces",
+    ],
     specifications: [
       { label: "Project type", value: "Residential" },
       { label: "Status", value: "Upcoming — sample data" },
@@ -71,7 +83,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const projectImageAlt = "Contemporary architecture with natural stone and landscaped grounds";
+export const projectImageAlt =
+  "Contemporary architecture with natural stone and landscaped grounds";
 
 export const services = [
   {
@@ -105,3 +118,6 @@ export const whatsappUrl =
   "https://wa.me/919945957372?text=Hello%20Scale%20Assets%2C%20I%27d%20like%20to%20discuss%20a%20project.";
 
 export const formattedWhatsAppNumber = "+91 99459 57372";
+
+export const emailUrl =
+  "mailto:sacleasset@gmail.com?subject=Project%20Enquiry&body=Hello%20Scale%20Assets%2C%20I%20would%20like%20to%20discuss%20a%20project.";

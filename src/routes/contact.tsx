@@ -51,7 +51,7 @@ export default function ContactPage() {
               </a>
               <div className="contact-placeholder">
                 <span className="eyebrow">Additional details</span>
-                <p>Email address to be added</p>
+                <p>sacleasset@gmail.com</p>
                 <p>Social channels to be added</p>
               </div>
             </div>
