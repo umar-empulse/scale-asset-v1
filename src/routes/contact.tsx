@@ -205,7 +205,7 @@ export default function ContactPage() {
 
                 <div className="reference-contact-item">
                   <MapPin aria-hidden="true" />
-                  <span>North Bangalore, Karnataka, India</span>
+                  <span>Bangalore, Karnataka, India</span>
                 </div>
 
               </div>
