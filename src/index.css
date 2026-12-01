@@ -604,6 +604,7 @@ img {
     align-items: start;
   }
 }
+
 /* Scale Assets advantage section */
 .stats-section {
   background: var(--card);
@@ -1903,4 +1904,308 @@ img {
 
 .footer-email-link:hover svg {
   opacity: 1;
+}
+
+/* =========================================
+   SCALE ASSET - CONTACT PAGE
+========================================= */
+
+.contact-reference-page {
+  background: #ffffff;
+  color: #171717;
+  padding-bottom: 5.625rem;
+}
+
+/* Heading */
+
+.contact-reference-intro {
+  padding-top: 3.4375rem;
+  padding-bottom: 3.75rem;
+}
+
+.reference-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: #8d7950;
+  font-size: 0.6875rem;
+  letter-spacing: 0.3em;
+  font-weight: 500;
+}
+
+.reference-eyebrow span {
+  width: 2.5rem;
+  height: 0.0625rem;
+  background: #b99b5e;
+}
+
+.contact-reference-intro h2 {
+  /* margin-top: 1.75rem; */
+  font-family: var(--font-heading);
+  font-size: clamp(2.625rem, 5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #171717;
+}
+
+.contact-reference-intro h2 em {
+  color: #b99b5e;
+  font-weight: 400;
+}
+
+/* Main grid */
+
+.contact-reference-section {
+  padding: 0 0 1.875rem;
+}
+
+.contact-reference-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 3.75rem;
+  align-items: start;
+}
+
+/* Form */
+
+.reference-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.125rem;
+  row-gap: 2.625rem;
+}
+
+.reference-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.reference-full-width {
+  grid-column: 1 / -1;
+}
+
+.reference-field label {
+  margin-bottom: 0.75rem;
+  color: #929292;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+}
+
+.reference-field input,
+.reference-field select,
+.reference-field textarea {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0.5rem 0;
+  border: none;
+  border-bottom: 0.0625rem solid #d8d8d8;
+  border-radius: 0;
+  background: transparent;
+  color: #202020;
+  font-size: 0.9375rem;
+  box-shadow: none;
+  outline: none;
+}
+
+.reference-field input:focus,
+.reference-field select:focus,
+.reference-field textarea:focus {
+  border-bottom: 0.0625rem solid #b99b5e;
+  outline: none;
+  box-shadow: none;
+}
+
+.reference-field input::placeholder,
+.reference-field textarea::placeholder {
+  color: #a0a0a8;
+}
+
+.reference-field select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.reference-field select option {
+  background: #ffffff;
+  color: #171717;
+}
+
+/* Compact message textarea */
+
+.reference-field textarea {
+  height: 2.5rem;
+  min-height: 3rem;
+  padding: 0.625rem 0;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Form buttons */
+
+.reference-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 2rem;
+}
+
+.reference-form-actions button {
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 2.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.reference-primary-button {
+  background: #111111;
+  color: #ffffff;
+}
+
+.reference-primary-button:hover {
+  background: #b99b5e;
+  color: #ffffff;
+}
+
+.reference-secondary-button {
+  background: #ffffff;
+  border: 0.0625rem solid #d8d8d8;
+  color: #171717;
+}
+
+.reference-secondary-button:hover {
+  border-color: #b99b5e;
+  background: #faf8f3;
+}
+
+.reference-whatsapp-button {
+  background: #126b4a;
+  color: #ffffff;
+}
+
+.reference-whatsapp-button:hover {
+  background: #0e583d;
+}
+
+.reference-form-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: #126b4a;
+  font-size: 0.8125rem;
+}
+
+/* Contact information */
+
+.reference-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 1.375rem 1.875rem;
+  border: 0.0625rem solid #e0e0e0;
+  background: #ffffff;
+}
+
+.reference-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.875rem;
+  color: #171717;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.reference-contact-item svg {
+  width: 1.1875rem;
+  height: 1.1875rem;
+  flex-shrink: 0;
+  color: #175c46;
+  stroke-width: 1.6;
+}
+
+.reference-contact-item span {
+  overflow-wrap: anywhere;
+}
+
+a.reference-contact-item:hover {
+  color: #a8894b;
+}
+
+/* Empty map area - future Google Maps integration */
+
+.reference-map-placeholder {
+  width: 100%;
+  min-height: 22.5rem;
+  aspect-ratio: 16 / 9;
+  margin-top: 1.5rem;
+  border: 0.0625rem solid #e0e0e0;
+  background: #fafafa;
+}
+
+/* Responsive */
+
+@media (max-width: 62.5rem) {
+  .contact-reference-grid {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 2.1875rem;
+  }
+
+  .reference-form-actions {
+    gap: 0.625rem;
+  }
+
+  .reference-form-actions button {
+    padding: 0 1.25rem;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .contact-reference-intro {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .contact-reference-grid {
+    grid-template-columns: 1fr;
+    gap: 2.8125rem;
+  }
+
+  .reference-map-placeholder {
+    min-height: 16.25rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .reference-form-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+  }
+
+  .reference-full-width {
+    grid-column: auto;
+  }
+
+  .contact-reference-intro h2 {
+    font-size: 2.625rem;
+  }
+
+  .reference-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reference-form-actions button {
+    width: 100%;
+  }
+
+  .reference-contact-card {
+    padding: 1.125rem;
+  }
 }
