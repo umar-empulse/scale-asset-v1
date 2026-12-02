@@ -23,7 +23,8 @@ const navigation = [
   { label: "Home", to: "/" },
   { label: "About us", to: "/about" },
   { label: "Projects", to: "/projects" },
-  { label: "Expertise", to: "/expertise" },
+  // { label: "Expertise", to: "/expertise" },
+  { label: "Locations", to: "/locations" },
   { label: "Contact", to: "/contact" },
 ] as const;
 

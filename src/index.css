@@ -2406,3 +2406,254 @@ a.reference-contact-item:hover {
     animation: none;
   }
 }
+
+
+
+/* =========================================
+   SCALE ASSETS — PREMIUM LOCATIONS PAGE
+========================================= */
+
+.locations-section {
+  background: #0b0d0c;
+  min-height: auto;
+  display: block;
+  padding-block: clamp(5rem, 8vw, 7rem);
+}
+
+.locations-heading {
+  max-width: 48rem;
+  margin: 0 auto clamp(3rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.locations-heading .eyebrow {
+  color: #c9a96e;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.locations-heading h1 {
+  color: #f3f0e8;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 1.25rem 0;
+  letter-spacing: -0.025em;
+}
+
+.locations-heading h1 em {
+  color: #c9a96e;
+  font-style: italic;
+}
+
+.locations-heading>p {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: #a7a99f;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Location cards */
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.location-card {
+  position: relative;
+  min-height: 13rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1.75rem;
+  overflow: hidden;
+
+  background: #141815;
+  border: 1px solid rgba(201, 169, 110, 0.16);
+  border-radius: 0;
+
+  text-align: left;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Subtle gold accent */
+
+.location-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #c9a96e;
+  transition: width 0.4s ease;
+}
+
+.location-card:hover {
+  background: #191e1a;
+  border-color: rgba(201, 169, 110, 0.55);
+  transform: translateY(-5px);
+}
+
+.location-card:hover::before {
+  width: 100%;
+}
+
+.location-card-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: #c9a96e;
+  margin-bottom: 1.5rem;
+  stroke-width: 1.4;
+}
+
+.location-card h2 {
+  color: #e8d4aa;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.8rem;
+}
+
+.location-card p {
+  color: #a7a99f;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .locations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .locations-section {
+    padding-block: 4rem;
+  }
+
+  .locations-heading {
+    margin-bottom: 2.5rem;
+  }
+
+  .locations-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .location-card {
+    min-height: 10rem;
+    padding: 1.75rem;
+  }
+
+  .location-card-icon {
+    margin-bottom: 1rem;
+  }
+
+  .location-card h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .location-card,
+  .location-card::before {
+    transition: none;
+  }
+}
+
+/* Location card refinements */
+
+.location-card {
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 15rem;
+  padding: 1.75rem;
+}
+
+.location-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.location-card-number {
+  color: rgba(201, 169, 110, 0.65);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+.location-card-icon {
+  margin: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.location-card-content {
+  margin-top: 2.5rem;
+}
+
+.location-card-divider {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin-block: 0.9rem;
+  background: #c9a96e;
+  transition: width 0.35s ease;
+}
+
+.location-card:hover .location-card-divider {
+  width: 4rem;
+}
+
+.location-card h2 {
+  margin: 0;
+}
+
+.location-card p {
+  font-size: 0.85rem;
+}
+
+.locations-footer-note {
+  margin-top: 3rem;
+  text-align: center;
+  color: #a7a99f;
+  font-size: 0.88rem;
+}
+
+.locations-footer-note a {
+  color: #c9a96e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.25s ease;
+}
+
+.locations-footer-note a:hover {
+  color: #f0d49b;
+}
+
+@media (max-width: 560px) {
+  .location-card {
+    min-height: 12rem;
+  }
+
+  .location-card-content {
+    margin-top: 1.75rem;
+  }
+}

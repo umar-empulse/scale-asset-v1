@@ -3,7 +3,7 @@ import { createBrowserRouter, RouterProvider, Outlet, Link, useLocation } from "
 
 import HomePage from "@/routes/index";
 import AboutPage from "@/routes/about";
-import ExpertisePage from "@/routes/expertise";
+import LocationsPage from "@/routes/location";
 import ProjectsPage from "@/routes/projects";
 import ProjectDetailsPage from "@/routes/projects.$slug";
 import ContactPage from "@/routes/contact";
@@ -20,11 +20,11 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     description:
       "Meet the principles behind Scale Asset: thoughtful development, clear communication, and a long-term view of real estate.",
   },
-  "/expertise": {
-    title: "Our Expertise | Scale Asset",
-    description:
-      "Explore proposed Scale Asset services in real-estate development, investment, planning, consultation, and asset management.",
-  },
+  // "/expertise": {
+  //   title: "Our Expertise | Scale Asset",
+  //   description:
+  //     "Explore proposed Scale Asset services in real-estate development, investment, planning, consultation, and asset management.",
+  // },
   "/projects": {
     title: "Our Projects | Scale Asset",
     description:
@@ -34,6 +34,11 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     title: "Contact Scale Asset | Start a Conversation",
     description:
       "Contact Scale Asset to discuss a real-estate project, partnership, or property opportunity.",
+  },
+  "/locations": {
+    title: "Key Locations | Scale Asset",
+    description:
+      "Explore key real estate locations across North, East, South, and North-West Bangalore with Scale Asset.",
   },
 };
 
@@ -98,7 +103,7 @@ export const appRoutes = [
     children: [
       { path: "/", element: <HomePage /> },
       { path: "/about", element: <AboutPage /> },
-      { path: "/expertise", element: <ExpertisePage /> },
+      { path: "/locations", element: <LocationsPage /> },
       { path: "/projects", element: <ProjectsPage /> },
       { path: "/projects/:slug", element: <ProjectDetailsPage /> },
       { path: "/contact", element: <ContactPage /> },

@@ -57,6 +57,7 @@ const heroSlides = [
 export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [showLeadForm, setShowLeadForm] = useState(false);
+  const currentSlide = heroSlides[activeSlide] ?? heroSlides[0]!;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -104,8 +105,8 @@ export default function HomePage() {
           <img
             key={activeSlide}
             className="home-hero-image"
-            src={heroSlides[activeSlide].image}
-            alt={heroSlides[activeSlide].alt}
+            src={currentSlide.image}
+            alt={currentSlide.alt}
             fetchPriority={activeSlide === 0 ? "high" : "auto"}
           />
 
@@ -144,7 +145,7 @@ export default function HomePage() {
           <div className="hero-bottomline site-container">
             <span>↓ Scroll</span>
 
-            <span className="hero-slide-caption">{heroSlides[activeSlide].caption}</span>
+            <span className="hero-slide-caption">{heroSlides?.[activeSlide]?.caption}</span>
 
             <div className="hero-indicators">
               {heroSlides.map((slide, index) => (
