@@ -43,34 +43,25 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
 };
 
 function RouteEffects() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const projectSlug = pathname.startsWith("/projects/")
-      ? pathname.split("/").filter(Boolean).at(-1)
-      : undefined;
-    const project = projectSlug ? projects.find((item) => item.slug === projectSlug) : undefined;
-    const metadata = project
-      ? {
-          title: `${project.name} | Scale Asset`,
-          description: project.description,
-        }
-      : (pageMetadata[pathname] ?? {
-          title: "Page Not Found | Scale Asset",
-          description: "The page you are looking for could not be found.",
+    const sectionId = hash ? decodeURIComponent(hash.slice(1)) : null;
+
+    if (sectionId) {
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
         });
-
-    document.title = metadata.title;
-    let descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (!descriptionTag) {
-      descriptionTag = document.createElement("meta");
-      descriptionTag.name = "description";
-      document.head.append(descriptionTag);
+      });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: "auto",
+      });
     }
-    descriptionTag.content = metadata.description;
-
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }

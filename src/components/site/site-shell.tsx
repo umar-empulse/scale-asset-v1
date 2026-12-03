@@ -21,11 +21,10 @@ import {
 
 const navigation = [
   { label: "Home", to: "/" },
-  { label: "About us", to: "/about" },
-  { label: "Projects", to: "/projects" },
-  // { label: "Expertise", to: "/expertise" },
-  { label: "Locations", to: "/locations" },
-  { label: "Contact", to: "/contact" },
+  { label: "About us", to: "/#about" },
+  { label: "Projects", to: "/#projects-section" },
+  { label: "Locations", to: "/#locations" },
+  { label: "Contact", to: "/#contact" },
 ] as const;
 
 export function SiteHeader() {
@@ -43,20 +42,14 @@ export function SiteHeader() {
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                isActive ? "nav-link nav-link-active" : "nav-link"
-              }
-            >
+            <Link key={item.label} to={item.to}>
               {item.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
         <div className="header-actions">
           <Button asChild variant="outline" className="header-cta">
-            <Link to="/contact">
+            <Link to="/#contact">
               Let’s discuss your project <ArrowRight aria-hidden="true" />
             </Link>
           </Button>
@@ -285,7 +278,7 @@ export function ProjectGrid({
 
 export function ContactBanner() {
   return (
-    <section className="contact-banner">
+    <section id="contact" className="contact-banner">
       <div className="site-container contact-banner-inner">
         <div>
           <span className="eyebrow">A considered next step</span>

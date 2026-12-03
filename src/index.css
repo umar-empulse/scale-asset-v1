@@ -2657,3 +2657,7 @@ a.reference-contact-item:hover {
     margin-top: 1.75rem;
   }
 }
+
+#locations {
+  scroll-margin-top: 90px;
+}
