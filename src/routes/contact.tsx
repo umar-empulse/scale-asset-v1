@@ -1,5 +1,5 @@
 
-import { useState, type FormEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -22,10 +22,55 @@ const PHONE_LINK = "tel:+919945957372";
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+
+  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const fullName = String(formData.get("fullName") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const propertyInterest = String(
+      formData.get("propertyInterest") ?? "",
+    );
+    const budget = String(formData.get("budget") ?? "");
+    const message = String(formData.get("message") ?? "").trim();
+
+    const whatsappMessage = `
+      Hello Scale Asset,
+
+      I would like to enquire about a property.
+
+      *CUSTOMER DETAILS*
+      Name: ${fullName}
+      Phone: ${phone}
+      Email: ${email}
+
+      *PROPERTY REQUIREMENTS*
+      Property Interest: ${propertyInterest}
+      Budget: ${budget}
+
+      *MESSAGE*
+      ${message}
+
+      Please contact me regarding this enquiry.
+
+      Thank you.
+     `.trim();
+
+    const whatsappLink = new URL(whatsappUrl);
+    whatsappLink.searchParams.set("text", whatsappMessage);
+
+    window.open(
+      whatsappLink.toString(),
+      "_blank",
+      "noopener,noreferrer",
+    );
+
     setSubmitted(true);
-  }
+  };
 
   return (
     <section
@@ -195,13 +240,10 @@ export default function ContactSection() {
 
               {/* Submission feedback */}
               {submitted && (
-                <p
-                  className="reference-form-feedback"
-                  role="status"
-                >
+                <p className="reference-form-feedback" role="status">
                   <Check aria-hidden="true" />
-                  Your enquiry details are ready. Please contact us
-                  directly to complete your enquiry.
+                  Your enquiry is ready in WhatsApp. Please review the
+                  details and press Send to share it with Scale Asset.
                 </p>
               )}
             </form>
