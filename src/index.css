@@ -2825,3 +2825,35 @@ section[id] {
     font-size: 27px;
   }
 }
+
+
+.developer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.developer-credit>a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.developer-email a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.developer-credit a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .developer-credit {
+    justify-content: center;
+  }
+}

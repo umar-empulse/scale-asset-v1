@@ -134,12 +134,28 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
+
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Scale Asset</span>
           <span>
-            Project names, imagery, and statuses shown are editable sample
-            content.
+            © {new Date().getFullYear()} Scale Asset. All rights reserved.
           </span>
+
+          <div className="developer-credit">
+            <span>Designed & Developed by</span>
+
+            <a
+              href="mailto:umarfarookh.sd@gmail.com?subject=Website%20Development%20Enquiry&body=Hello%20Umar%2C%0A%0AI%20came%20across%20your%20work%20on%20the%20Scale%20Asset%20website%20and%20would%20like%20to%20discuss%20a%20potential%20project.%0A%0ALet's%20connect!"
+              aria-label="Email Umar Farookh Syed"
+            >
+              Umar Farookh Syed
+            </a>
+
+            <span className="developer-email">
+              <a href="mailto:umarfarookh.sd@gmail.com">
+                umarfarookh.sd@gmail.com
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </footer>

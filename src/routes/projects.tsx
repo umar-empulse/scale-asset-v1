@@ -39,9 +39,9 @@ export default function ProjectsPage() {
       <main id="main-content">
         <section className="page-intro site-container">
           <PageHeading
-            eyebrow="Our projects · Sample portfolio"
+            eyebrow="Our projects · Property portfolio"
             title="A portfolio shaped by possibility."
-            description="Explore the sample portfolio below. Project names, locations, imagery, and statuses are editable placeholders until verified details are added."
+            description="Discover our portfolio of thoughtfully selected properties, from residential developments to commercial and investment opportunities."
           />
         </section>
 
@@ -75,7 +75,7 @@ export default function ProjectsPage() {
             </div>
 
             <p className="portfolio-count" aria-live="polite">
-              {visibleProjects.length} sample{" "}
+              {visibleProjects.length} {" "}
               {visibleProjects.length === 1 ? "project" : "projects"}
             </p>
 
@@ -86,7 +86,9 @@ export default function ProjectsPage() {
                 ))}
               </div>
             ) : (
-              <p className="empty-state">No sample projects match your search.</p>
+              <p className="empty-state">
+                No projects match your search. Try a different name or location.
+              </p>
             )}
           </div>
         </section>
