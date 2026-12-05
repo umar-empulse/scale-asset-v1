@@ -22,6 +22,7 @@ import {
 const navigation = [
   { label: "Home", to: "/" },
   { label: "About us", to: "/#about" },
+  { label: "Property Portfolio", to: "/#property-portfolio" },
   { label: "Projects", to: "/#projects-section" },
   { label: "Locations", to: "/#locations" },
   { label: "Contact", to: "/#contact" },

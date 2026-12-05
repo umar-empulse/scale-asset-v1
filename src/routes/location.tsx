@@ -1,7 +1,4 @@
-
 import { MapPin } from "lucide-react";
-
-import { SiteLayout } from "@/components/site/site-shell";
 
 const locations = [
   {
@@ -22,61 +19,55 @@ const locations = [
   },
 ];
 
-export default function LocationsPage() {
+export default function LocationsSection() {
   return (
-    <SiteLayout>
-      <main id="main-content" className="locations-page">
-        <section className="locations-section section-pad">
-          <div className="site-container">
-            <div className="locations-heading">
-              <span className="eyebrow">Bangalore Market</span>
+    <section
+      id="locations"
+      className="locations-section section-pad"
+    >
+      <div className="site-container">
+        <div className="locations-heading">
+          <span className="eyebrow">Bangalore Market</span>
 
-              <h1>
-                Discover Bangalore's <em>Key Locations</em>
-              </h1>
+          <h2>
+            Discover Bangalore's <em>Key Locations</em>
+          </h2>
 
-              <p>
-                From emerging growth corridors to established residential
-                destinations, explore the locations where we help you
-                find the right property opportunities.
-              </p>
-            </div>
+          <p>
+            From emerging growth corridors to established residential
+            destinations, explore the locations where we help you
+            find the right property opportunities.
+          </p>
+        </div>
 
-            <div className="locations-grid">
-              {locations.map((location, index) => (
-                <article
-                  className="location-card"
-                  key={location.name}
-                >
-                  <div className="location-card-top">
-                    <span className="location-card-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+        <div className="locations-grid">
+          {locations.map((location, index) => (
+            <article className="location-card" key={location.name}>
+              <div className="location-card-top">
+                <span className="location-card-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
-                    <MapPin
-                      className="location-card-icon"
-                      aria-hidden="true"
-                    />
-                  </div>
+                <MapPin
+                  className="location-card-icon"
+                  aria-hidden="true"
+                />
+              </div>
 
-                  <div className="location-card-content">
-                    <h2>{location.name}</h2>
+              <div className="location-card-content">
+                <h3>{location.name}</h3>
+                <span className="location-card-divider" />
+                <p>{location.areas}</p>
+              </div>
+            </article>
+          ))}
+        </div>
 
-                    <span className="location-card-divider" />
-
-                    <p>{location.areas}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <p className="locations-footer-note">
-              Looking for a property in a specific area?{" "}
-              <a href="/contact">Let's discuss your requirements.</a>
-            </p>
-          </div>
-        </section>
-      </main>
-    </SiteLayout>
+        <p className="locations-footer-note">
+          Looking for a property in a specific area?{" "}
+          <a href="#contact">Let's discuss your requirements.</a>
+        </p>
+      </div>
+    </section>
   );
 }

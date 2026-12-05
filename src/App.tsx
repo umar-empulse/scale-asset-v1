@@ -6,7 +6,7 @@ import AboutPage from "@/routes/about";
 import LocationsPage from "@/routes/location";
 import ProjectsPage from "@/routes/projects";
 import ProjectDetailsPage from "@/routes/projects.$slug";
-import ContactPage from "@/routes/contact";
+import ContactSection from "@/routes/contact";
 import { projects } from "@/data/site";
 
 const pageMetadata: Record<string, { title: string; description: string }> = {
@@ -97,7 +97,7 @@ export const appRoutes = [
       { path: "/locations", element: <LocationsPage /> },
       { path: "/projects", element: <ProjectsPage /> },
       { path: "/projects/:slug", element: <ProjectDetailsPage /> },
-      { path: "/contact", element: <ContactPage /> },
+      { path: "/contact", element: <ContactSection /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

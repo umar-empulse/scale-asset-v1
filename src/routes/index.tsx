@@ -14,7 +14,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/site/scroll-reveal";
 import {
-  ContactBanner,
   ProjectGrid,
   SectionHeading,
   SiteLayout,
@@ -25,6 +24,9 @@ import interiorImage from "@/assets/scale-interior.png";
 // import plotsImage from "@/assets/scale-plots.jpg";
 import commercialImage from "@/assets/scale-commercial.jpg";
 import investmentImage from "@/assets/scale-investment.jpg";
+import ContactSection from "./contact";
+import LocationsSection from "./location";
+import PropertyPortfolioSection from "./PropertyPortfolioSection";
 
 const heroSlides = [
   {
@@ -225,6 +227,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        {/* Property Portfolio */}
+        <PropertyPortfolioSection />
 
         <section
           id="projects-section"
@@ -348,7 +352,7 @@ export default function HomePage() {
 
 
         <section id="locations" className="locations-section section-pad">
-          <div className="site-container">
+          {/* <div className="site-container">
             <div className="locations-heading">
               <span className="eyebrow">Bangalore Market</span>
               <h2>Explore Key <em>Locations</em></h2>
@@ -371,7 +375,8 @@ export default function HomePage() {
                 </article>
               ))}
             </div>
-          </div>
+          </div> */}
+          <LocationsSection />
         </section>
 
 
@@ -386,7 +391,7 @@ export default function HomePage() {
             <p>WHERE TIME MEETS LOCATION</p>
           </div>
         </section>
-        <ContactBanner />
+        <ContactSection />
       </main>
       {showLeadForm && (
         <div
