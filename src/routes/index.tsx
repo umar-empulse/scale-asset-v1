@@ -350,35 +350,7 @@ export default function HomePage() {
           </div>
         </section>
 
-
-        <section id="locations" className="locations-section section-pad">
-          {/* <div className="site-container">
-            <div className="locations-heading">
-              <span className="eyebrow">Bangalore Market</span>
-              <h2>Explore Key <em>Locations</em></h2>
-              <p>
-                Discover property opportunities across Bangalore's
-                most promising locations.
-              </p>
-            </div>
-
-            <div className="locations-grid">
-              {[
-                { name: "North Bangalore", areas: "Devanahalli · Yelahanka" },
-                { name: "East Bangalore", areas: "Whitefield · Sarjapur Road" },
-                { name: "North-West Bangalore", areas: "Yeshwanthpur · Nagasandra" },
-                { name: "South Bangalore", areas: "Electronic City · Kanakapura Road" },
-              ].map((location) => (
-                <article className="location-card" key={location.name}>
-                  <h3>{location.name}</h3>
-                  <p>{location.areas}</p>
-                </article>
-              ))}
-            </div>
-          </div> */}
-          <LocationsSection />
-        </section>
-
+        <LocationsSection />
 
         <section className="testimonial-section section-pad">
           <div className="site-container testimonial-inner">
