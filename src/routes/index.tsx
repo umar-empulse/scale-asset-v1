@@ -168,24 +168,30 @@ export default function HomePage() {
         </section>
 
 
-        <section id="about" className="overflow-hidden bg-[#0c0c0b] py-12 sm:py-28 lg:py-24">
-          <div className="mx-auto max-w-350 px-6 sm:px-10 lg:px-16">
+
+        <section
+          id="about"
+          className="overflow-hidden bg-[#0c0c0b] py-20 sm:py-24 lg:py-32"
+        >
+          <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-14">
 
             {/* Introduction */}
-            <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.85fr] lg:gap-24">
+            <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
 
               <ScrollReveal>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#d6ad55]">
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-[#d6ad55]">
                   More than a property transaction
                 </span>
 
-                <h2 className="mt-7 font-serif text-5xl leading-[1.12] tracking-tight text-[#f5f3ed] sm:text-6xl lg:text-7xl">
+                <h2 className="mt-6 font-serif text-5xl font-medium leading-[1.08] tracking-tight text-[#f5f3ed] sm:text-6xl lg:text-7xl">
                   Real estate.
                   <br />
-                  <em className="text-[#d6ad55]">Made simple.</em>
+                  <em className="font-normal text-[#d6ad55]">
+                    Made simple.
+                  </em>
                 </h2>
 
-                <p className="mt-8 max-w-xl text-base leading-8 text-white/55 sm:text-lg">
+                <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
                   Whether you want to buy, sell or rent a property,
                   Scale Asset is here to help. We support you at
                   every stage, making your property journey easier
@@ -195,7 +201,7 @@ export default function HomePage() {
                 <Button
                   asChild
                   variant="link"
-                  className="mt-8 h-auto p-0 text-sm text-[#d6ad55] hover:text-white"
+                  className="mt-7 h-auto p-0 text-sm font-medium text-[#d6ad55] hover:text-white"
                 >
                   <Link to="/contact">
                     Discover how we can help
@@ -204,60 +210,64 @@ export default function HomePage() {
                 </Button>
               </ScrollReveal>
 
-              {/* Banking partnership - primary highlight */}
-              <ScrollReveal className="relative border border-[#d6ad55]/25 bg-[#151513] p-8 sm:p-10 lg:p-12">
+              {/* Banking Partnership */}
+              <ScrollReveal className="group relative border border-[#d6ad55]/25 bg-[#151513] p-7 transition-colors duration-500 hover:border-[#d6ad55]/50 sm:p-10 lg:p-12">
 
-                <div className="absolute right-0 top-0 h-20 w-20 border-r border-t border-[#d6ad55]/40" />
+                {/* Decorative Corner */}
+                <div className="absolute right-0 top-0 h-16 w-16 border-r border-t border-[#d6ad55]/40 transition-all duration-500 group-hover:h-20 group-hover:w-20" />
 
-                <div className="flex h-14 w-14 items-center justify-center border border-[#d6ad55]/30 bg-[#d6ad55]/5 text-[#d6ad55]">
+                <div className="flex h-14 w-14 items-center justify-center border border-[#d6ad55]/35 bg-[#d6ad55]/5 text-[#d6ad55]">
                   <Landmark className="h-7 w-7" />
                 </div>
 
-                <span className="mt-9 block text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d6ad55]">
+                <span className="mt-8 block text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-[#d6ad55]">
                   Financial support
                 </span>
 
-                <h3 className="mt-4 max-w-md font-serif text-3xl leading-tight text-white sm:text-4xl">
+                <h3 className="mt-4 max-w-md font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
                   Banking Partnerships
                   <br />
-                  <em className="text-[#d6ad55]">Made accessible.</em>
+                  <em className="font-normal text-[#d6ad55]">
+                    Made accessible.
+                  </em>
                 </h3>
 
-                <p className="mt-6 max-w-lg text-sm leading-8 text-white/60 sm:text-base">
-                  We have partnered with banks to help our
-                  customers explore property loans and financing
-                  options. Our team will help you understand
-                  the available options based on your property
-                  and eligibility.
+                <p className="mt-5 max-w-lg text-sm leading-8 text-white/65 sm:text-base">
+                  We work with banking partners to help our customers
+                  explore property loans and financing options. Our
+                  team can guide you through the available options
+                  based on your property and eligibility.
                 </p>
 
-                <div className="mt-9 flex items-center gap-3 border-t border-white/10 pt-6">
-                  <ShieldCheck className="h-5 w-5 shrink-0 text-[#d6ad55]" />
-                  <p className="text-xs leading-6 text-white/45">
+                <div className="mt-8 flex items-start gap-3 border-t border-white/10 pt-6">
+                  <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-[#d6ad55]" />
+
+                  <p className="text-xs leading-7 text-white/50 sm:text-sm">
                     Financing options are subject to bank approval
                     and applicable eligibility criteria.
                   </p>
                 </div>
 
               </ScrollReveal>
-
             </div>
 
-            {/* Subtle payment information */}
-            <div className="mt-14 border-y border-white/10 py-6">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {/* Payment Information */}
+            <div className="mt-16 border-y border-white/10 py-6 sm:mt-20 sm:py-7">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
 
-                <p className="max-w-4xl leading-7 text-white/45 sm:text-sm">
-                  <span className="font-semibold text-white">
+                <p className="max-w-4xl text-sm leading-7 text-white/50">
+                  <span className="font-semibold text-white/80">
                     Additional payment information:
                   </span>{" "}
-                  Some selected projects may offer a <span className="font-bold text-white/80 tracking-wider text-md">20: 80</span> payment
-                  option, with 20% at booking and the remaining
-                  80% at handover. Terms and eligibility vary
-                  by project.
+                  Some selected projects may offer a{" "}
+                  <span className="font-semibold tracking-wide text-[#d6ad55]">
+                    20:80
+                  </span>{" "}
+                  payment option, with 20% at booking and the remaining
+                  80% at handover. Terms and eligibility vary by project.
                 </p>
 
-                <span className="shrink-0 text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]/70">
+                <span className="shrink-0 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-[#d6ad55]/80">
                   Selected projects only
                 </span>
 
@@ -265,36 +275,37 @@ export default function HomePage() {
             </div>
 
             {/* Services */}
-            <div className="mt-8 sm:mt-20">
+            <div className="mt-20 sm:mt-24">
 
-              <ScrollReveal className="mb-14 max-w-2xl">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d6ad55]">
+              <ScrollReveal className="mb-12 max-w-3xl sm:mb-14">
+                <span className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-[#d6ad55]">
                   Our services
                 </span>
 
-                <h2 className="mt-6 font-serif text-4xl leading-tight text-[#f5f3ed] sm:text-5xl lg:text-6xl">
+                <h2 className="mt-5 font-serif text-4xl font-medium leading-tight text-[#f5f3ed] sm:text-5xl lg:text-6xl">
                   Every property journey.
                   <br />
-                  <em className="text-[#d6ad55]">One trusted partner.</em>
+                  <em className="font-normal text-[#d6ad55]">
+                    One trusted partner.
+                  </em>
                 </h2>
 
-                <p className="mt-6 max-w-xl text-sm leading-8 text-white/50 sm:text-base">
-                  From your first property search to selling or
-                  renting your property, we help you find the
-                  right way forward.
+                <p className="mt-5 max-w-xl text-sm leading-8 text-white/55 sm:text-base">
+                  From your first property search to selling or renting
+                  your property, we help you find the right way forward.
                 </p>
               </ScrollReveal>
 
-              <div className="grid gap-5 md:grid-cols-3">
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-                {/* Buying and selling */}
-                <ScrollReveal className="group flex flex-col border border-white/10 bg-white/2.5 p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/40 hover:bg-white/4.5 sm:p-9">
+                {/* Buy and Sell */}
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
 
-                  <span className="text-xs tracking-[0.2em] text-[#d6ad55]/70">
-                    01 / TRANSACTIONS
+                  <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
+                    Transactions
                   </span>
 
-                  <div className="mb-9 mt-8 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/25 text-[#d6ad55] transition-colors group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                  <div className="mb-8 mt-7 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
                     <Building2 className="h-5 w-5" />
                   </div>
 
@@ -302,28 +313,28 @@ export default function HomePage() {
                     Buy & Sell
                   </h3>
 
-                  <p className="mt-5 flex-1 text-sm leading-7 text-white/50">
-                    Looking for a property or planning to sell
-                    one? We help you find suitable opportunities
-                    and connect with potential buyers.
+                  <p className="mt-4 flex-1 text-sm leading-7 text-white/60">
+                    Looking for a property or planning to sell one?
+                    We help you find suitable opportunities and connect
+                    with potential buyers.
                   </p>
 
-                  <div className="mt-8 border-t border-white/10 pt-5">
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]">
+                  <div className="mt-7 border-t border-white/10 pt-5">
+                    <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[#d6ad55]">
                       Buying & resale assistance
                     </span>
                   </div>
 
                 </ScrollReveal>
 
-                {/* Rental assistance */}
-                <ScrollReveal className="group flex flex-col border border-white/10 bg-white/[0.025] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/40 hover:bg-white/[0.045] sm:p-9">
+                {/* Rental Assistance */}
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
 
-                  <span className="text-xs tracking-[0.2em] text-[#d6ad55]/70">
-                    02 / RENTAL
+                  <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
+                    Rental services
                   </span>
 
-                  <div className="mb-9 mt-8 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/25 text-[#d6ad55] transition-colors group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                  <div className="mb-8 mt-7 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
                     <KeyRound className="h-5 w-5" />
                   </div>
 
@@ -331,28 +342,28 @@ export default function HomePage() {
                     Rent & Earn
                   </h3>
 
-                  <p className="mt-5 flex-1 text-sm leading-7 text-white/50">
-                    Not interested in selling your property?
-                    We help property owners explore rental
-                    opportunities and connect with potential tenants.
+                  <p className="mt-4 flex-1 text-sm leading-7 text-white/60">
+                    Not interested in selling your property? We help
+                    property owners explore rental opportunities and
+                    connect with potential tenants.
                   </p>
 
-                  <div className="mt-8 border-t border-white/10 pt-5">
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]">
+                  <div className="mt-7 border-t border-white/10 pt-5">
+                    <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[#d6ad55]">
                       Rental assistance
                     </span>
                   </div>
 
                 </ScrollReveal>
 
-                {/* Complete assistance */}
-                <ScrollReveal className="group flex flex-col border border-white/10 bg-white/[0.025] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/40 hover:bg-white/[0.045] sm:p-9">
+                {/* End-to-End Support */}
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9 md:col-span-2 xl:col-span-1">
 
-                  <span className="text-xs tracking-[0.2em] text-[#d6ad55]/70">
-                    03 / PARTNERSHIP
+                  <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
+                    Partnership
                   </span>
 
-                  <div className="mb-9 mt-8 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/25 text-[#d6ad55] transition-colors group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                  <div className="mb-8 mt-7 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
                     <Handshake className="h-5 w-5" />
                   </div>
 
@@ -360,14 +371,14 @@ export default function HomePage() {
                     End-to-End Support
                   </h3>
 
-                  <p className="mt-5 flex-1 text-sm leading-7 text-white/50">
+                  <p className="mt-4 flex-1 text-sm leading-7 text-white/60">
                     We support you through property selection,
                     financing assistance, buying, selling and
                     rental services.
                   </p>
 
-                  <div className="mt-8 border-t border-white/10 pt-5">
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]">
+                  <div className="mt-7 border-t border-white/10 pt-5">
+                    <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[#d6ad55]">
                       Your property partner
                     </span>
                   </div>
@@ -377,10 +388,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Property categories */}
-            <div className="mt-24 border-t border-white/10 pt-10 sm:mt-32">
+            {/* Property Categories */}
+            <div className="mt-20 border-t border-white/10 pt-9 sm:mt-28 sm:pt-11">
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d6ad55]">
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-[#d6ad55]">
                 Property categories
               </span>
 
@@ -402,11 +413,11 @@ export default function HomePage() {
                 ))}
 
               </div>
-
             </div>
 
           </div>
         </section>
+
 
 
         {/* Property Portfolio */}
