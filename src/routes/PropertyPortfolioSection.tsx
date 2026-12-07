@@ -10,26 +10,26 @@ import {
 
 import agriculturalLandImage from "@/assets/images/agricultural-land.jpg";
 import plotsVillaLayoutImage from "@/assets/images/plots_villa_layout.jpg";
-import premiumApartmentImage from "@/assets/images/premium_apartment.jpg";
+import premiumApartmentImage from "@/assets/images/premium_apartment.jpeg";
 import premiumVillaImage from "@/assets/images/Premium_villa.jpg";
 import villaPlotsImage from "@/assets/images/villa_plots.jpg";
 
 const propertyCategories = [
   {
     number: "01",
-    title: "Agricultural Land",
+    title: "Apartments",
     description:
-      "Explore agricultural land opportunities with potential for long-term growth and investment.",
-    image: agriculturalLandImage,
-    icon: Sprout,
+      "Explore modern apartment communities suited to different lifestyles and needs.",
+    image: premiumApartmentImage,
+    icon: Building2,
   },
   {
     number: "02",
-    title: "Villas",
+    title: "Premium Villa Plots",
     description:
-      "Discover thoughtfully designed villas offering comfort, privacy and a better lifestyle.",
-    image: villaPlotsImage,
-    icon: House,
+      "Experience exclusive homes with refined architecture and premium living.",
+    image: premiumVillaImage,
+    icon: Crown,
   },
   {
     number: "03",
@@ -41,19 +41,19 @@ const propertyCategories = [
   },
   {
     number: "04",
-    title: "Apartments",
+    title: "Villas",
     description:
-      "Explore modern apartment communities suited to different lifestyles and needs.",
-    image: premiumApartmentImage,
-    icon: Building2,
+      "Discover thoughtfully designed villas offering comfort, privacy and a better lifestyle.",
+    image: villaPlotsImage,
+    icon: House,
   },
   {
     number: "05",
-    title: "Premium Villas",
+    title: "Agricultural Land",
     description:
-      "Experience exclusive homes with refined architecture and premium living.",
-    image: premiumVillaImage,
-    icon: Crown,
+      "Explore agricultural land opportunities with potential for long-term growth and investment.",
+    image: agriculturalLandImage,
+    icon: Sprout,
   },
 ];
 
