@@ -24,7 +24,7 @@ export default function LocationsSection() {
   return (
     <section
       id="locations"
-      className="bg-[#0b0d0c] py-20 sm:py-24 lg:py-28"
+      className="bg-[#0b0d0c] py-6 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         {/* Section heading */}
@@ -50,7 +50,7 @@ export default function LocationsSection() {
           {locations.map((location) => (
             <article
               key={location.name}
-              className="group flex min-h-48 flex-col justify-between border border-white/10 bg-[#141815] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a96e]/50 hover:bg-[#191e1a] sm:min-h-52 sm:p-7"
+              className="group flex min-h-40 flex-col justify-between border border-white/10 bg-[#141815] py-4 px-5 transition-all duration-300 -translate-y-1 hover:border-[#c9a96e]/50 hover:bg-[#191e1a] sm:min-h-52 sm:p-7"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#a7a99f]">
