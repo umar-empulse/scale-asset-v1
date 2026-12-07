@@ -5,10 +5,14 @@ import {
   Check,
   Compass,
   Leaf,
-  ShieldCheck,
   Sparkles,
   Target,
   X,
+  Building2,
+  Handshake,
+  KeyRound,
+  Landmark,
+  ShieldCheck,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -121,7 +125,7 @@ export default function HomePage() {
               <h2>
                 <span>Your Trusted Property</span>
                 <span>
-                  Partner in <em>Karnataka</em>
+                  Channel Partner in <em>INDIA</em>
                 </span>
               </h2>
 
@@ -163,93 +167,250 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section
-          id="about"
-          className="intro-section section-pad"
-        >
-          <div className="site-container intro-grid">
-            <ScrollReveal className="intro-copy">
-              <span className="eyebrow">A different kind of development partner</span>
-              <h2>
-                Beyond properties.
-                <br />
-                <em>We build possibilities.</em>
-              </h2>
-              <p>
-                Scale Asset is built around a simple belief: the best real estate creates value well
-                beyond the walls. We bring clear thinking, careful execution, and a lasting
-                perspective to every opportunity.
-              </p>
-              <Button asChild variant="link" className="text-link-button">
-                <Link to="/about">
-                  Get to know us <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-            </ScrollReveal>
-            <ScrollReveal className="intro-image-wrap">
-              <img
-                src={interiorImage}
-                alt="Quiet, sunlit residence with natural stone, warm timber, and garden views"
-                loading="lazy"
-              />
-              <span className="image-caption">Space for living, made to last</span>
-            </ScrollReveal>
-          </div>
-        </section>
 
-        <section className="stats-section">
-          <div className="site-container stats-wrap">
-            <div className="stats-heading">
-              <span className="eyebrow">The Scale Assets Advantage</span>
-              <h2>
-                Property opportunities.
-                <br />
-                <em>Thoughtfully considered.</em>
-              </h2>
-              <p>
-                From residential spaces to commercial assets, discover property opportunities shaped
-                around location, purpose, and long-term value.
-              </p>
-            </div>
+        <section id="about" className="overflow-hidden bg-[#0c0c0b] py-12 sm:py-28 lg:py-24">
+          <div className="mx-auto max-w-350 px-6 sm:px-10 lg:px-16">
 
-            <div className="stats-grid">
-              {[
-                ["01", "Residential Properties"],
-                ["02", "Land & Plots"],
-                ["03", "Commercial Assets"],
-                ["04", "Investment Properties"],
-              ].map(([number, label]) => (
-                <div className="stat-item" key={number}>
-                  <strong>{number}</strong>
-                  <span>{label}</span>
+            {/* Introduction */}
+            <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.85fr] lg:gap-24">
+
+              <ScrollReveal>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#d6ad55]">
+                  More than a property transaction
+                </span>
+
+                <h2 className="mt-7 font-serif text-5xl leading-[1.12] tracking-tight text-[#f5f3ed] sm:text-6xl lg:text-7xl">
+                  Real estate.
+                  <br />
+                  <em className="text-[#d6ad55]">Made simple.</em>
+                </h2>
+
+                <p className="mt-8 max-w-xl text-base leading-8 text-white/55 sm:text-lg">
+                  Whether you want to buy, sell or rent a property,
+                  Scale Asset is here to help. We support you at
+                  every stage, making your property journey easier
+                  and more convenient.
+                </p>
+
+                <Button
+                  asChild
+                  variant="link"
+                  className="mt-8 h-auto p-0 text-sm text-[#d6ad55] hover:text-white"
+                >
+                  <Link to="/contact">
+                    Discover how we can help
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </ScrollReveal>
+
+              {/* Banking partnership - primary highlight */}
+              <ScrollReveal className="relative border border-[#d6ad55]/25 bg-[#151513] p-8 sm:p-10 lg:p-12">
+
+                <div className="absolute right-0 top-0 h-20 w-20 border-r border-t border-[#d6ad55]/40" />
+
+                <div className="flex h-14 w-14 items-center justify-center border border-[#d6ad55]/30 bg-[#d6ad55]/5 text-[#d6ad55]">
+                  <Landmark className="h-7 w-7" />
                 </div>
-              ))}
+
+                <span className="mt-9 block text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d6ad55]">
+                  Financial support
+                </span>
+
+                <h3 className="mt-4 max-w-md font-serif text-3xl leading-tight text-white sm:text-4xl">
+                  Banking Partnerships
+                  <br />
+                  <em className="text-[#d6ad55]">Made accessible.</em>
+                </h3>
+
+                <p className="mt-6 max-w-lg text-sm leading-8 text-white/60 sm:text-base">
+                  We have partnered with banks to help our
+                  customers explore property loans and financing
+                  options. Our team will help you understand
+                  the available options based on your property
+                  and eligibility.
+                </p>
+
+                <div className="mt-9 flex items-center gap-3 border-t border-white/10 pt-6">
+                  <ShieldCheck className="h-5 w-5 shrink-0 text-[#d6ad55]" />
+                  <p className="text-xs leading-6 text-white/45">
+                    Financing options are subject to bank approval
+                    and applicable eligibility criteria.
+                  </p>
+                </div>
+
+              </ScrollReveal>
+
             </div>
+
+            {/* Subtle payment information */}
+            <div className="mt-14 border-y border-white/10 py-6">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
+                <p className="max-w-4xl leading-7 text-white/45 sm:text-sm">
+                  <span className="font-semibold text-white">
+                    Additional payment information:
+                  </span>{" "}
+                  Some selected projects may offer a <span className="font-bold text-white/80 tracking-wider text-md">20: 80</span> payment
+                  option, with 20% at booking and the remaining
+                  80% at handover. Terms and eligibility vary
+                  by project.
+                </p>
+
+                <span className="shrink-0 text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]/70">
+                  Selected projects only
+                </span>
+
+              </div>
+            </div>
+
+            {/* Services */}
+            <div className="mt-8 sm:mt-36">
+
+              <ScrollReveal className="mb-14 max-w-2xl">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d6ad55]">
+                  Our services
+                </span>
+
+                <h2 className="mt-6 font-serif text-4xl leading-tight text-[#f5f3ed] sm:text-5xl lg:text-6xl">
+                  Every property journey.
+                  <br />
+                  <em className="text-[#d6ad55]">One trusted partner.</em>
+                </h2>
+
+                <p className="mt-6 max-w-xl text-sm leading-8 text-white/50 sm:text-base">
+                  From your first property search to selling or
+                  renting your property, we help you find the
+                  right way forward.
+                </p>
+              </ScrollReveal>
+
+              <div className="grid gap-5 md:grid-cols-3">
+
+                {/* Buying and selling */}
+                <ScrollReveal className="group flex flex-col border border-white/10 bg-white/2.5 p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/40 hover:bg-white/4.5 sm:p-9">
+
+                  <span className="text-xs tracking-[0.2em] text-[#d6ad55]/70">
+                    01 / TRANSACTIONS
+                  </span>
+
+                  <div className="mb-9 mt-8 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/25 text-[#d6ad55] transition-colors group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                    <Building2 className="h-5 w-5" />
+                  </div>
+
+                  <h3 className="font-serif text-2xl text-white sm:text-3xl">
+                    Buy & Sell
+                  </h3>
+
+                  <p className="mt-5 flex-1 text-sm leading-7 text-white/50">
+                    Looking for a property or planning to sell
+                    one? We help you find suitable opportunities
+                    and connect with potential buyers.
+                  </p>
+
+                  <div className="mt-8 border-t border-white/10 pt-5">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]">
+                      Buying & resale assistance
+                    </span>
+                  </div>
+
+                </ScrollReveal>
+
+                {/* Rental assistance */}
+                <ScrollReveal className="group flex flex-col border border-white/10 bg-white/[0.025] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/40 hover:bg-white/[0.045] sm:p-9">
+
+                  <span className="text-xs tracking-[0.2em] text-[#d6ad55]/70">
+                    02 / RENTAL
+                  </span>
+
+                  <div className="mb-9 mt-8 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/25 text-[#d6ad55] transition-colors group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                    <KeyRound className="h-5 w-5" />
+                  </div>
+
+                  <h3 className="font-serif text-2xl text-white sm:text-3xl">
+                    Rent & Earn
+                  </h3>
+
+                  <p className="mt-5 flex-1 text-sm leading-7 text-white/50">
+                    Not interested in selling your property?
+                    We help property owners explore rental
+                    opportunities and connect with potential tenants.
+                  </p>
+
+                  <div className="mt-8 border-t border-white/10 pt-5">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]">
+                      Rental assistance
+                    </span>
+                  </div>
+
+                </ScrollReveal>
+
+                {/* Complete assistance */}
+                <ScrollReveal className="group flex flex-col border border-white/10 bg-white/[0.025] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/40 hover:bg-white/[0.045] sm:p-9">
+
+                  <span className="text-xs tracking-[0.2em] text-[#d6ad55]/70">
+                    03 / PARTNERSHIP
+                  </span>
+
+                  <div className="mb-9 mt-8 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/25 text-[#d6ad55] transition-colors group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                    <Handshake className="h-5 w-5" />
+                  </div>
+
+                  <h3 className="font-serif text-2xl text-white sm:text-3xl">
+                    End-to-End Support
+                  </h3>
+
+                  <p className="mt-5 flex-1 text-sm leading-7 text-white/50">
+                    We support you through property selection,
+                    financing assistance, buying, selling and
+                    rental services.
+                  </p>
+
+                  <div className="mt-8 border-t border-white/10 pt-5">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#d6ad55]">
+                      Your property partner
+                    </span>
+                  </div>
+
+                </ScrollReveal>
+
+              </div>
+            </div>
+
+            {/* Property categories */}
+            <div className="mt-24 border-t border-white/10 pt-10 sm:mt-32">
+
+              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d6ad55]">
+                Property categories
+              </span>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 sm:gap-x-12">
+
+                {[
+                  "Apartments",
+                  "Residential Plots",
+                  "Villas",
+                  "Commercial Properties",
+                  "Agricultural Lands",
+                ].map((category) => (
+                  <span
+                    key={category}
+                    className="font-serif text-lg text-white/65 transition-colors duration-300 hover:text-[#d6ad55] sm:text-xl"
+                  >
+                    {category}
+                  </span>
+                ))}
+
+              </div>
+
+            </div>
+
           </div>
         </section>
+
+
         {/* Property Portfolio */}
         <PropertyPortfolioSection />
-
-        <section
-          id="projects-section"
-          className="projects-section section-pad"
-        >
-          <div className="site-container">
-            <div className="section-topline">
-              <SectionHeading
-                eyebrow="Explore our portfolio"
-                title="Discover spaces. Explore possibilities."
-                description="From thoughtfully selected residential properties to promising land and commercial opportunities, explore a collection shaped by location, purpose, and potential."
-              />
-              <Button asChild variant="outline" className="section-cta">
-                <Link to="/projects">
-                  View all projects <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-            <ProjectGrid slugs={projects.map((project) => project.slug)} />
-          </div>
-        </section>
 
         <section className="values-section section-pad">
           <div className="site-container">
