@@ -212,7 +212,7 @@ export default function HomePage() {
               </ScrollReveal>
 
               {/* Banking Partnership */}
-              <ScrollReveal className="group relative border border-[#d6ad55]/25 bg-[#151513] p-7 transition-colors duration-500 hover:border-[#d6ad55]/50 sm:p-10 lg:p-12">
+              <ScrollReveal className="group relative border border-[#d6ad55]/25 bg-[#151513] py-2 px-4 transition-colors duration-500 hover:border-[#d6ad55]/50 sm:p-10 lg:p-12">
 
                 {/* Decorative Corner */}
                 <div className="absolute right-0 top-0 h-16 w-16 border-r border-t border-[#d6ad55]/40 transition-all duration-500 group-hover:h-20 group-hover:w-20" />
@@ -300,13 +300,13 @@ export default function HomePage() {
               <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 
                 {/* Buy and Sell */}
-                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
 
                   <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
                     Transactions
                   </span>
 
-                  <div className="mb-8 mt-7 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                  <div className="mb-4 mt-5 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
                     <Building2 className="h-5 w-5" />
                   </div>
 
@@ -320,7 +320,7 @@ export default function HomePage() {
                     with potential buyers.
                   </p>
 
-                  <div className="mt-7 border-t border-white/10 pt-5">
+                  <div className="sm:mt-3 border-t border-white/10 pt-1 sm:pt-5">
                     <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[#d6ad55]">
                       Buying & resale assistance
                     </span>
@@ -329,13 +329,13 @@ export default function HomePage() {
                 </ScrollReveal>
 
                 {/* Rental Assistance */}
-                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
 
                   <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
                     Rental services
                   </span>
 
-                  <div className="mb-8 mt-7 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                  <div className="mb-4 mt-5 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
                     <KeyRound className="h-5 w-5" />
                   </div>
 
@@ -349,7 +349,7 @@ export default function HomePage() {
                     connect with potential tenants.
                   </p>
 
-                  <div className="mt-7 border-t border-white/10 pt-5">
+                  <div className="sm:mt-3 border-t border-white/10 pt-1 sm:pt-5">
                     <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[#d6ad55]">
                       Rental assistance
                     </span>
@@ -358,13 +358,13 @@ export default function HomePage() {
                 </ScrollReveal>
 
                 {/* End-to-End Support */}
-                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9 md:col-span-2 xl:col-span-1">
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9 md:col-span-2 xl:col-span-1">
 
                   <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
                     Partnership
                   </span>
 
-                  <div className="mb-8 mt-7 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
+                  <div className="mb-4 mt-5 flex h-12 w-12 items-center justify-center border border-[#d6ad55]/30 text-[#d6ad55] transition-colors duration-300 group-hover:bg-[#d6ad55] group-hover:text-[#0c0c0b]">
                     <Handshake className="h-5 w-5" />
                   </div>
 
@@ -378,7 +378,7 @@ export default function HomePage() {
                     rental services.
                   </p>
 
-                  <div className="mt-7 border-t border-white/10 pt-5">
+                  <div className="sm:mt-3 border-t border-white/10 pt-1 sm:pt-5">
                     <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[#d6ad55]">
                       Your property partner
                     </span>
@@ -390,7 +390,7 @@ export default function HomePage() {
             </div>
 
             {/* Property Categories */}
-            <div className="mt-20 border-t border-white/10 pt-9 sm:mt-28 sm:pt-11">
+            <div className="mt-12 sm:mt-28 sm:pt-11">
 
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-[#d6ad55]">
                 Property categories
