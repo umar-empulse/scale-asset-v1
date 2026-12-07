@@ -490,6 +490,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <ApproachSection />
+
         <LocationsSection />
 
         <section className="testimonial-section section-pad">
