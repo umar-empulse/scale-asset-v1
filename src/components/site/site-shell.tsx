@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Menu,
   MessageCircle,
+  Phone,
   X,
 } from "lucide-react";
 
@@ -162,17 +163,43 @@ export function SiteFooter() {
   );
 }
 
+export function CallButton() {
+  const phoneNumber = formattedWhatsAppNumber.replace(/[^\d+]/g, "");
+
+  return (
+    <Button
+      asChild
+      variant="default"
+      className="size-14 min-w-14 shrink-0 rounded-full bg-[#c9a96e] p-0 text-[#0b0d0c] shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#d6ad55] sm:h-14 sm:w-auto sm:px-4"
+    >
+      <a
+        href={`tel:${phoneNumber}`}
+        aria-label={`Call Scale Asset at ${formattedWhatsAppNumber}`}
+        title="Call Scale Asset"
+      >
+        <Phone aria-hidden="true" className="size-5" />
+        <span className="hidden font-semibold sm:inline">Call</span>
+      </a>
+    </Button>
+  );
+}
+
 export function WhatsAppButton() {
   return (
     <Button
       asChild
       variant="default"
-      className="whatsapp-float"
-      aria-label={`Chat with Scale Asset on WhatsApp at ${formattedWhatsAppNumber}`}
+      className="size-14 min-w-14 shrink-0 rounded-full bg-whatsapp p-0 text-whatsapp-foreground shadow-[0_10px_30px_-10px_color-mix(in_oklab,var(--whatsapp)_70%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:bg-whatsapp sm:h-14 sm:w-auto sm:px-4"
     >
-      <a href={whatsappUrl} target="_blank" rel="noreferrer">
-        <MessageCircle aria-hidden="true" />
-        <span>WhatsApp</span>
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Chat with Scale Asset on WhatsApp at ${formattedWhatsAppNumber}`}
+        title="WhatsApp"
+      >
+        <MessageCircle aria-hidden="true" className="size-5" />
+        <span className="hidden font-semibold sm:inline">WhatsApp</span>
       </a>
     </Button>
   );
@@ -184,7 +211,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <SiteHeader />
       {children}
       <SiteFooter />
-      <WhatsAppButton />
+
+      {/* Floating contact actions */}
+      <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-4 sm:bottom-6 sm:right-6">
+        <CallButton />
+        <WhatsAppButton />
+      </div>
     </>
   );
 }
