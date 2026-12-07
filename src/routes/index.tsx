@@ -31,6 +31,7 @@ import investmentImage from "@/assets/scale-investment.jpg";
 import ContactSection from "./contact";
 import LocationsSection from "./location";
 import PropertyPortfolioSection from "./PropertyPortfolioSection";
+import ApproachSection from "@/components/site/approach-section";
 
 const heroSlides = [
   {
@@ -423,99 +424,66 @@ export default function HomePage() {
         {/* Property Portfolio */}
         <PropertyPortfolioSection />
 
-        <section className="values-section section-pad">
-          <div className="site-container">
+        <section className="bg-[#0c0f0d] pt-12 sm:py-12 lg:py-16">
+          <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-14">
+
             <SectionHeading
               eyebrow="The Scale Asset standard"
-              title="Clarity in every detail."
-              description="A considered approach from first conversation through long-term stewardship."
+              title="Built on trust. Focused on quality."
+              description="We believe in good planning, honest communication and doing every job with care."
             />
-            <div className="values-grid">
+
+            <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
               {[
                 {
                   icon: <ShieldCheck aria-hidden="true" />,
-                  title: "Quality-driven execution",
-                  text: "A focus on the decisions and details that stand the test of time.",
+                  title: "Quality Work",
+                  text: "We focus on quality and pay attention to every detail.",
                 },
                 {
                   icon: <Compass aria-hidden="true" />,
-                  title: "Strategic planning",
-                  text: "Clear priorities and a measured path from opportunity to delivery.",
+                  title: "Clear Planning",
+                  text: "We plan each step carefully to help projects move forward smoothly.",
                 },
                 {
                   icon: <Target aria-hidden="true" />,
-                  title: "Transparent communication",
-                  text: "Open conversations, considered advice, and dependable follow-through.",
+                  title: "Honest Communication",
+                  text: "We keep you informed and make things clear at every step.",
                 },
                 {
                   icon: <Leaf aria-hidden="true" />,
-                  title: "Long-term value",
-                  text: "Places and assets conceived with their future in mind.",
+                  title: "Long-Term Value",
+                  text: "We help you find properties with future value in mind.",
                 },
                 {
                   icon: <Sparkles aria-hidden="true" />,
-                  title: "Client-centred thinking",
-                  text: "Every project begins with listening to the people it is meant to serve.",
+                  title: "Customer First",
+                  text: "We listen to your needs and help you find the right solution.",
                 },
                 {
                   icon: <Check aria-hidden="true" />,
-                  title: "Professional care",
-                  text: "A thoughtful, accountable approach at every stage of the work.",
+                  title: "Reliable Support",
+                  text: "We guide you and support you throughout your property journey.",
                 },
               ].map((item) => (
-                <ScrollReveal className="value-item" key={item.title}>
-                  <span className="value-icon">{item.icon}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="approach-section section-pad">
-          <div className="site-container approach-grid">
-            <div className="approach-intro">
-              <span className="eyebrow">From vision to place</span>
-              <h2>
-                A thoughtful process.
-                <br />
-                <em>A lasting result.</em>
-              </h2>
-              <p>
-                Every project is different. Our approach keeps the purpose clear and the details
-                considered.
-              </p>
-            </div>
-            <div className="approach-steps">
-              {[
-                [
-                  "01",
-                  "Discover the opportunity",
-                  "We understand your goals, evaluate the location, and identify the possibilities that matter.",
-                ],
-                [
-                  "02",
-                  "Shape the right strategy",
-                  "We bring together thoughtful planning, market understanding, and a clear direction.",
-                ],
-                [
-                  "03",
-                  "Create with purpose",
-                  "Every decision is guided by quality, attention to detail, and a commitment to lasting value.",
-                ],
-                [
-                  "04",
-                  "Build lasting confidence",
-                  "From the first conversation to the final handover, we focus on clarity and dependable support.",
-                ],
-              ].map(([number, title, text]) => (
-                <ScrollReveal className="approach-step" key={number}>
-                  <span>{number}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
+                <ScrollReveal
+                  key={item.title}
+                  className="group border border-white/10 bg-[#141815] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a96e]/50 hover:bg-[#191e1a] sm:p-8"
+                >
+                  <div className="flex h-8 w-8 items-center justify-center border border-[#c9a96e]/30 bg-[#c9a96e]/5 text-[#c9a96e] transition-colors duration-300 group-hover:bg-[#c9a96e] group-hover:text-[#10120f]">
+                    <span className="[&>svg]:h-5 [&>svg]:w-5">
+                      {item.icon}
+                    </span>
                   </div>
+
+                  <h3 className="mt-7 font-serif text-2xl font-medium text-[#f3f0e8]">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-[#a7a99f]">
+                    {item.text}
+                  </p>
                 </ScrollReveal>
               ))}
             </div>
