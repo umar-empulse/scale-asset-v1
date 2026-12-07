@@ -887,12 +887,14 @@ img {
 
 .values-grid {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
   margin-top: clamp(2.5rem, 5vw, 4rem);
   border-top: 1px solid var(--border);
 }
 
 .value-item {
-  padding: 2.25rem 1.5rem 2.25rem 0;
+  padding: 1rem 1rem 1rem 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -952,6 +954,8 @@ img {
 
 .approach-step {
   display: flex;
+  /* grid-template-columns: repeat(2, 1fr); 
+    grid-template-rows: repeat(2, 1fr); */
   gap: 1.75rem;
   padding-block: 2rem;
   border-top: 1px solid var(--border);
@@ -1686,16 +1690,6 @@ img {
   background: #c6a15a;
 }
 
-@keyframes heroZoom {
-  from {
-    transform: scale(1.06);
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
 @media (max-width: 640px) {
   .home-hero-content {
     padding-block: 6rem 3rem;
@@ -1941,7 +1935,7 @@ img {
 
 .contact-reference-intro h2 {
   /* margin-top: 1.75rem; */
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: clamp(2.625rem, 5vw, 2.5rem);
   font-weight: 400;
   line-height: 1.12;
@@ -2273,7 +2267,7 @@ a.reference-contact-item:hover {
 
 .lead-modal h2 {
   margin-top: 1.25rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 400;
   line-height: 1.15;
@@ -2713,6 +2707,7 @@ section[id] {
   border: 1px solid rgba(214, 173, 85, 0.18);
   border-radius: 8px;
   background: #171714;
+  text-transform: uppercase;
 }
 
 .property-category-image {
@@ -2726,14 +2721,14 @@ section[id] {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: 70%;
   object-fit: cover;
   transition: transform 700ms ease;
   z-index: -2;
 }
 
 .property-category-card:hover img {
-  transform: scale(1.07);
+  transform: scale(0.97);
 }
 
 .property-category-overlay {
