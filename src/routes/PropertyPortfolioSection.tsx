@@ -1,12 +1,5 @@
 
-import {
-  ArrowUpRight,
-  Sprout,
-  House,
-  MapPinned,
-  Building2,
-  Crown,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import agriculturalLandImage from "@/assets/images/agricultural-land.jpg";
 import plotsVillaLayoutImage from "@/assets/images/plots_villa_layout.jpg";
@@ -16,44 +9,34 @@ import villaPlotsImage from "@/assets/images/villa_plots.jpg";
 
 const propertyCategories = [
   {
-    number: "01",
     title: "Apartments",
     description:
-      "Explore modern apartment communities suited to different lifestyles and needs.",
+      "Explore apartments in locations that suit your lifestyle and budget.",
     image: premiumApartmentImage,
-    icon: Building2,
   },
   {
-    number: "02",
     title: "Premium Villa Plots",
     description:
-      "Experience exclusive homes with refined architecture and premium living.",
+      "Find premium plots designed for building your dream villa.",
     image: premiumVillaImage,
-    icon: Crown,
   },
   {
-    number: "03",
     title: "Residential Plots",
     description:
-      "Find the right residential plot to build your future in promising locations.",
+      "Choose a plot and build a home that is truly yours.",
     image: plotsVillaLayoutImage,
-    icon: MapPinned,
   },
   {
-    number: "04",
     title: "Villas",
     description:
-      "Discover thoughtfully designed villas offering comfort, privacy and a better lifestyle.",
+      "Explore beautiful villas designed for comfortable living.",
     image: villaPlotsImage,
-    icon: House,
   },
   {
-    number: "05",
     title: "Agricultural Land",
     description:
-      "Explore agricultural land opportunities with potential for long-term growth and investment.",
+      "Discover agricultural land for farming and long-term investment.",
     image: agriculturalLandImage,
-    icon: Sprout,
   },
 ];
 
@@ -61,69 +44,99 @@ export default function PropertyPortfolioSection() {
   return (
     <section
       id="property-portfolio"
-      className="property-portfolio-section section-pad"
+      className="overflow-hidden bg-[#11110f] py-12 sm:py-24 lg:py-32"
     >
-      <div className="site-container">
-        <div className="portfolio-heading">
-          <span className="eyebrow">Explore Our Portfolio</span>
+      <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-14">
 
-          <h2>
-            Discover Properties That
-            <em> Match Your Vision</em>
+        {/* Section Heading */}
+        <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
+          <span className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-[#d6ad55] sm:text-xs">
+            Explore Our Portfolio
+          </span>
+
+          <h2 className="mt-5 font-serif text-4xl leading-tight text-[#f5f3ed] sm:text-5xl lg:text-6xl">
+            Find a Property That
+            <br className="hidden sm:block" />
+            <em className="text-[#d6ad55]">
+              Feels Right for You.
+            </em>
           </h2>
 
-          <p>
-            From agricultural investments to premium residences,
-            explore property opportunities thoughtfully curated
-            for your future.
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
+            Looking for a home, a plot or land for investment?
+            Explore our range of properties and find an option
+            that matches your needs.
           </p>
+
+          <div className="mx-auto mt-8 h-px w-16 bg-[#d6ad55]/60" />
         </div>
 
-        <div className="property-category-grid">
-          {propertyCategories.map((category) => {
-            const Icon = category.icon;
+        {/* Property Cards */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-7">
 
-            return (
-              <article
-                className="property-category-card"
-                key={category.number}
-              >
-                <div className="property-category-image">
-                  <img
-                    src={category.image}
-                    alt={category.title}
-                    loading="lazy"
-                  />
+          {propertyCategories.map((category, index) => (
+            <article
+              key={category.title}
+              className={`group relative isolate min-h-[30rem] overflow-hidden bg-[#191916] sm:min-h-[32rem] ${index >= 3 ? "lg:col-span-3" : "lg:col-span-2"
+                }`}
+            >
+              {/* Property Image */}
+              <img
+                src={category.image}
+                alt={category.title}
+                loading="lazy"
+                className="absolute inset-0 -z-20 h-full w-full scale-[0.96] object-fill transition-transform duration-700 ease-out group-hover:scale-110"
+              />
 
-                  <div className="property-category-overlay" />
+              {/* Dark Overlay */}
+              <div className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/65 to-black/10 transition-all duration-500 group-hover:from-black/95 group-hover:via-black/60" />
 
-                  <span className="property-category-number">
-                    {category.number}
-                  </span>
+              {/* Additional bottom readability layer */}
+              <div className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-black/55 via-black/20 to-transparent" />
 
-                  <div className="property-category-content">
-                    <Icon
-                      className="property-category-icon"
-                      aria-hidden="true"
-                    />
+              {/* Card Content */}
+              <div className="flex min-h-[30rem] flex-col justify-end p-7 sm:min-h-[32rem] sm:p-9 lg:p-10">
 
-                    <h3>{category.title}</h3>
+                <span className="mb-4 block h-px w-12 bg-[#d6ad55] transition-all duration-500 group-hover:w-20" />
 
-                    <p>{category.description}</p>
+                <h3 className="max-w-xl font-serif text-2xl font-medium uppercase leading-tight tracking-wide text-white drop-shadow-md sm:text-3xl lg:text-4xl">
+                  {category.title}
+                </h3>
 
-                    <a
-                      href="#projects-section"
-                      className="property-category-link"
-                    >
-                      Explore Properties
-                      <ArrowUpRight size={18} />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+                <p className="mt-4 max-w-lg text-sm leading-7 text-white/90 drop-shadow-md sm:text-base sm:leading-8">
+                  {category.description}
+                </p>
+
+                {/* Explore Link */}
+                <a
+                  href="#projects-section"
+                  className="mt-7 inline-flex w-fit items-center gap-3 border-b border-[#d6ad55]/60 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#e5c47e] transition-all duration-300 hover:gap-5 hover:border-[#d6ad55] hover:text-white"
+                >
+                  Explore Properties
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+              </div>
+            </article>
+          ))}
+
         </div>
+
+        {/* Bottom Note */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
+          <p className="text-xs leading-6 text-white/50">
+            Find the right space for your next chapter.
+          </p>
+
+          <a
+            href="/contact"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#d6ad55] transition-colors hover:text-white"
+          >
+            Need help choosing?
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+
       </div>
     </section>
   );

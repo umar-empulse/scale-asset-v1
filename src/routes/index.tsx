@@ -265,7 +265,7 @@ export default function HomePage() {
             </div>
 
             {/* Services */}
-            <div className="mt-8 sm:mt-36">
+            <div className="mt-8 sm:mt-20">
 
               <ScrollReveal className="mb-14 max-w-2xl">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d6ad55]">
