@@ -104,7 +104,7 @@ export default function ApproachSection() {
             />
           </svg>
 
-          <div className="relative grid min-h-[30rem] grid-cols-4">
+          <div className="relative grid min-h-120 grid-cols-4">
             {journeySteps.map((step, index) => {
               const Icon = step.icon;
 
