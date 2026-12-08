@@ -32,6 +32,7 @@ import ContactSection from "./contact";
 import LocationsSection from "./location";
 import PropertyPortfolioSection from "./PropertyPortfolioSection";
 import ApproachSection from "@/components/site/approach-section";
+import { LeadEnquiryModal } from "@/components/site/lead-enquiry-modal";
 
 const heroSlides = [
   {
@@ -557,108 +558,11 @@ export default function HomePage() {
         </section> */}
         <ContactSection />
       </main>
-      {showLeadForm && (
-        <div
-          className="lead-modal-overlay"
-          onClick={scrollToProjects}
-        >
-          <div
-            className="lead-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="lead-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="lead-modal-close"
-              onClick={scrollToProjects}
-              aria-label="Close enquiry form"
-            >
-              <X />
-            </button>
 
-            <span className="eyebrow">EXPLORE SCALE ASSET</span>
-
-            <h2 id="lead-modal-title">
-              Find a property that <em>fits your vision.</em>
-            </h2>
-
-            <p className="lead-modal-description">
-              Share a few details and discover property opportunities
-              that match your requirements.
-            </p>
-
-            <form onSubmit={handleLeadSubmit} className="lead-modal-form">
-              <div className="lead-form-field">
-                <label htmlFor="lead-name">Full name</label>
-                <input
-                  id="lead-name"
-                  name="name"
-                  type="text"
-                  placeholder="Enter your full name"
-                  autoComplete="name"
-                  required
-                />
-              </div>
-
-              <div className="lead-form-field">
-                <label htmlFor="lead-phone">Phone number</label>
-                <input
-                  id="lead-phone"
-                  name="phone"
-                  type="tel"
-                  placeholder="+91"
-                  autoComplete="tel"
-                  required
-                />
-              </div>
-
-              <div className="lead-form-field">
-                <label htmlFor="lead-email">Email address</label>
-                <input
-                  id="lead-email"
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  required
-                />
-              </div>
-
-              <div className="lead-form-field">
-                <label htmlFor="lead-interest">Property interest</label>
-                <select
-                  id="lead-interest"
-                  name="propertyInterest"
-                  defaultValue=""
-                  required
-                >
-                  <option value="" disabled>
-                    Select property type
-                  </option>
-                  <option>Residential Apartment</option>
-                  <option>Residential Sites</option>
-                  <option>Villa</option>
-                  <option>Villa Sites</option>
-                  <option>Commercial Property</option>
-                  <option>Commercial Land</option>
-                  <option>Farm Land</option>
-                  <option>Investment Property</option>
-                </select>
-              </div>
-
-              <Button type="submit" className="lead-submit-button">
-                Explore Properties <ArrowRight aria-hidden="true" />
-              </Button>
-
-              <p className="lead-privacy-note">
-                Your details will help us understand your property requirements.
-              </p>
-            </form>
-          </div>
-        </div>
-      )}
+      <LeadEnquiryModal
+        open={showLeadForm}
+        onClose={() => setShowLeadForm(false)}
+      />
     </SiteLayout>
   );
 }
