@@ -50,7 +50,7 @@ function RouteEffects() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    // Update page metadata.
+    // Update document metadata.
     const metadata = pageMetadata[pathname] ?? {
       title: pathname.startsWith("/projects/")
         ? "Project Details | Scale Asset"
@@ -72,12 +72,13 @@ function RouteEffects() {
 
     descriptionTag.content = metadata.description;
 
-    // Handle page scrolling.
+    // Scroll to the top when there is no hash.
     if (!hash) {
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
 
+    // Scroll to the requested section.
     let sectionId: string;
 
     try {
@@ -101,16 +102,23 @@ function RouteEffects() {
 
 function NotFoundPage() {
   return (
-    <main className="project-missing site-container" id="main-content">
-      <span className="eyebrow">404 · Page not found</span>
+    <main className="flex min-h-[70vh] flex-col items-center justify-center bg-background px-6 py-24 text-center">
+      <span className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+        404 · Page not found
+      </span>
 
-      <h1>This page isn’t available.</h1>
+      <h1 className="font-display text-4xl font-medium leading-tight text-foreground sm:text-5xl">
+        This page isn’t available.
+      </h1>
 
-      <p>
+      <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
         The page you’re looking for may have moved or no longer exists.
       </p>
 
-      <Link className="text-link" to="/">
+      <Link
+        to="/"
+        className="mt-8 inline-flex items-center border border-primary/40 px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+      >
         Return to the home page
       </Link>
     </main>
