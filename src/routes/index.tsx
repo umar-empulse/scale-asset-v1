@@ -208,8 +208,8 @@ export default function HomePage() {
                   aria-label={`Show slide ${index + 1}`}
                   aria-pressed={activeSlide === index}
                   className={`h-1 rounded-full transition-all duration-500 ${activeSlide === index
-                      ? "w-9 bg-[#c9a96e] sm:w-12"
-                      : "w-4 bg-white/40 hover:bg-white/70 sm:w-6"
+                    ? "w-9 bg-[#c9a96e] sm:w-12"
+                    : "w-4 bg-white/40 hover:bg-white/70 sm:w-6"
                     }`}
                 />
               ))}
@@ -350,7 +350,7 @@ export default function HomePage() {
               <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 
                 {/* Buy and Sell */}
-                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/2.5 py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/4.5 sm:p-9">
 
                   <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
                     Transactions
@@ -379,7 +379,7 @@ export default function HomePage() {
                 </ScrollReveal>
 
                 {/* Rental Assistance */}
-                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9">
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/2.5 py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/4.5 sm:p-9">
 
                   <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
                     Rental services
@@ -408,7 +408,7 @@ export default function HomePage() {
                 </ScrollReveal>
 
                 {/* End-to-End Support */}
-                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/[0.025] py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/[0.045] sm:p-9 md:col-span-2 xl:col-span-1">
+                <ScrollReveal className="group flex min-h-80 flex-col border border-white/10 bg-white/2.5 py-2 px-4 transition-all duration-500 hover:-translate-y-1 hover:border-[#d6ad55]/50 hover:bg-white/4.5 sm:p-9 md:col-span-2 xl:col-span-1">
 
                   <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-[#d6ad55]/80">
                     Partnership

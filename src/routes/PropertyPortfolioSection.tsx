@@ -77,7 +77,7 @@ export default function PropertyPortfolioSection() {
           {propertyCategories.map((category, index) => (
             <article
               key={category.title}
-              className={`group relative isolate min-h-[30rem] overflow-hidden bg-[#191916] sm:min-h-[32rem] ${index >= 3 ? "lg:col-span-3" : "lg:col-span-2"
+              className={`group relative isolate min-h-120 overflow-hidden bg-[#191916] sm:min-h-128 ${index >= 3 ? "lg:col-span-3" : "lg:col-span-2"
                 }`}
             >
               {/* Property Image */}
@@ -95,7 +95,7 @@ export default function PropertyPortfolioSection() {
               <div className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-black/55 via-black/20 to-transparent" />
 
               {/* Card Content */}
-              <div className="flex min-h-[30rem] flex-col justify-end p-7 sm:min-h-[32rem] sm:p-9 lg:p-10">
+              <div className="flex min-h-120 flex-col justify-end p-7 sm:min-h-128 sm:p-9 lg:p-10">
 
                 <span className="mb-4 block h-px w-12 bg-[#d6ad55] transition-all duration-500 group-hover:w-20" />
 
