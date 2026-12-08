@@ -69,7 +69,7 @@ export default function HomePage() {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 4000);
+    }, 6000);
 
     return () => clearInterval(interval);
   }, []);
@@ -108,65 +108,115 @@ export default function HomePage() {
   return (
     <SiteLayout>
       <main id="main-content">
-        <section className="home-hero">
+
+        <section className="relative isolate flex min-h-[85svh] flex-col justify-end overflow-hidden bg-[#0b0d0c] text-[#f3f0e8] sm:min-h-[88svh] lg:min-h-[90svh]">
+          {/* Background image */}
           <img
             key={activeSlide}
-            className="home-hero-image"
             src={currentSlide.image}
             alt={currentSlide.alt}
             fetchPriority={activeSlide === 0 ? "high" : "auto"}
+            className="absolute inset-0 -z-20 size-full object-cover object-center transition-opacity duration-1000"
           />
 
-          <div className="home-hero-overlay" />
+          {/* Image overlays */}
+          <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#080b09]/90 via-[#080b09]/55 to-[#080b09]/15" />
 
-          <div className="site-container home-hero-content">
-            <div className="hero-copy">
-              <span className="eyebrow eyebrow-light">Karnataka Real Estate</span>
+          <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#080b09]/90 via-[#080b09]/20 to-[#080b09]/10" />
 
-              <h2>
-                <span>Your Trusted Property</span>
-                <span>
-                  Channel Partner in <em>INDIA</em>
+          {/* Hero content */}
+          <div className="mx-auto flex w-full max-w-screen-2xl flex-1 items-end px-5 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28 lg:px-14 lg:pb-20">
+            <div className="w-full max-w-4xl animate-in fade-in slide-in-from-bottom-4 duration-700">
+              <div className="mb-5 flex items-center gap-3 sm:mb-7">
+                <span className="h-px w-8 bg-[#c9a96e] sm:w-12" />
+
+                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#d6ad55] sm:text-sm">
+                  Karnataka Real Estate
                 </span>
-              </h2>
+              </div>
 
-              <p>Plots · Farm Lands · Commercial · Luxury Homes · Investment Properties</p>
+              <h1 className="max-w-4xl font-serif text-4xl font-normal leading-[1.12] tracking-tight text-[#f3f0e8] sm:text-6xl sm:leading-[1.08] lg:text-7xl xl:text-8xl">
+                Your Trusted Real Estate{" "}
+                <em className="font-normal text-[#d6ad55]">
+                  Channel Partner.
+                </em>
+              </h1>
 
-              <div className="hero-actions">
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-white/75 sm:mt-8 sm:text-base sm:leading-8 lg:text-lg">
+                Find the right plots, homes and investment opportunities
+                with expert guidance and support throughout your property journey.
+              </p>
+
+              {/* Property categories */}
+              <div className="mt-6 flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 text-xs text-white/65 sm:mt-8 sm:gap-x-4 sm:text-sm">
+                {[
+                  "Residential Plots",
+                  "Farm Lands",
+                  "Apartments",
+                  "Villas",
+                  "Commercial Properties",
+                ].map((category, index) => (
+                  <span key={category} className="inline-flex items-center gap-3">
+                    {category}
+                    {index !== 4 && (
+                      <span className="text-[#c9a96e]" aria-hidden="true">
+                        /
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
+
+              {/* Actions */}
+              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
                 <Button
                   type="button"
-                  variant="secondary"
-                  className="hero-primary"
                   onClick={() => setShowLeadForm(true)}
+                  className="h-12 w-full rounded-none border border-[#c9a96e] bg-[#c9a96e] px-6 text-sm font-semibold tracking-wide text-[#10120f] transition-all duration-300 hover:bg-[#d6ad55] sm:w-auto sm:px-8"
                 >
-                  Explore Properties <ArrowRight aria-hidden="true" />
+                  Explore Properties
+                  <ArrowRight aria-hidden="true" className="ml-2 size-4" />
                 </Button>
 
-                <Button asChild variant="outline" className="hero-secondary">
-                  <Link to="/contact">Book Consultation</Link>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-12 w-full rounded-none border border-white/40 bg-white/5 px-6 text-sm font-medium tracking-wide text-white backdrop-blur-sm transition-all duration-300 hover:border-[#c9a96e] hover:bg-[#c9a96e]/10 hover:text-white sm:w-auto sm:px-8"
+                >
+                  <Link to="/contact">Book a Consultation</Link>
                 </Button>
               </div>
             </div>
           </div>
 
-          <div className="hero-bottomline site-container">
-            <span>↓ Scroll</span>
+          {/* Bottom information and slide indicators */}
+          <div className="mx-auto flex w-full max-w-screen-2xl items-center justify-between gap-4 border-t border-white/20 px-5 py-5 sm:px-8 sm:py-6 lg:px-14">
+            <span className="shrink-0 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white/65 sm:text-xs">
+              ↓ Scroll to explore
+            </span>
 
-            <span className="hero-slide-caption">{heroSlides?.[activeSlide]?.caption}</span>
+            <span className="hidden min-w-0 flex-1 truncate text-right text-xs text-white/60 sm:block">
+              {currentSlide.caption}
+            </span>
 
-            <div className="hero-indicators">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               {heroSlides.map((slide, index) => (
                 <button
                   key={slide.caption}
-                  className={activeSlide === index ? "active" : ""}
+                  type="button"
                   onClick={() => setActiveSlide(index)}
                   aria-label={`Show slide ${index + 1}`}
                   aria-pressed={activeSlide === index}
+                  className={`h-1 rounded-full transition-all duration-500 ${activeSlide === index
+                      ? "w-9 bg-[#c9a96e] sm:w-12"
+                      : "w-4 bg-white/40 hover:bg-white/70 sm:w-6"
+                    }`}
                 />
               ))}
             </div>
           </div>
         </section>
+
 
 
 
@@ -494,7 +544,7 @@ export default function HomePage() {
 
         <LocationsSection />
 
-        <section className="testimonial-section section-pad">
+        {/* <section className="testimonial-section section-pad">
           <div className="site-container testimonial-inner">
             <span className="eyebrow">The Scale Assets philosophy</span>
 
@@ -504,7 +554,7 @@ export default function HomePage() {
 
             <p>WHERE TIME MEETS LOCATION</p>
           </div>
-        </section>
+        </section> */}
         <ContactSection />
       </main>
       {showLeadForm && (
