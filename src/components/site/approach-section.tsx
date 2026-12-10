@@ -33,6 +33,13 @@ const journeySteps = [
   },
   {
     number: "04",
+    title: "Site Visit & Final Review",
+    description:
+      "Visit the property, explore the location and surroundings, and get your questions answered before making a decision.",
+    icon: MapPinned,
+  },
+  {
+    number: "05",
     title: "Move Forward",
     description:
       "Get guidance through the next steps, paperwork and property handover.",
@@ -104,7 +111,7 @@ export default function ApproachSection() {
             />
           </svg>
 
-          <div className="relative grid min-h-120 grid-cols-4">
+          <div className="relative grid min-h-120 grid-cols-5 gap-x-6">
             {journeySteps.map((step, index) => {
               const Icon = step.icon;
 
@@ -113,6 +120,7 @@ export default function ApproachSection() {
                 "self-start mt-2 translate-y-3",
                 "self-end mb-2 -translate-y-3",
                 "self-center translate-y-20",
+                "self-center -translate-y-10",
               ];
 
               return (
@@ -132,7 +140,7 @@ export default function ApproachSection() {
                     <span className="mt-3 size-2 rounded-full bg-[#c9a96e] shadow-[0_0_12px_rgba(201,169,110,0.6)]" />
                   </div>
 
-                  <div className="w-full max-w-56 rounded-2xl border border-white/10 bg-[#141815]/95 p-5 text-center shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a96e]/50 hover:bg-[#191e1a]">
+                  <div className="w-full max-w-52 rounded-2xl border border-white/10 bg-[#141815]/95 p-5 text-center shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a96e]/50 hover:bg-[#191e1a]">
                     <h3 className="font-serif text-xl text-[#f3f0e8]">
                       {step.title}
                     </h3>
@@ -147,65 +155,6 @@ export default function ApproachSection() {
           </div>
         </div>
 
-        {/* Mobile and tablet journey */}
-        {/* <div className="relative mx-auto max-w-2xl lg:hidden">
-          <svg
-            viewBox="0 0 100 1000"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-            aria-hidden="true"
-          >
-            <path
-              d="M 22 40 C 22 100 75 110 75 165 S 22 250 22 290 S 75 390 75 420 S 22 510 22 555 S 75 650 75 685 S 22 780 22 820 L 22 960"
-              stroke="#c9a96e"
-              strokeOpacity="0.35"
-              strokeWidth="1.2"
-              strokeDasharray="3 4"
-              fill="none"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-
-          <div className="relative flex flex-col gap-8 sm:gap-10">
-            {journeySteps.map((step, index) => {
-              const Icon = step.icon;
-              const isLeft = index % 2 === 0;
-
-              return (
-                <ScrollReveal key={step.number}>
-                  <div
-                    className={`flex items-center gap-3 sm:gap-5 ${isLeft ? "flex-row" : "flex-row-reverse"
-                      }`}
-                  >
-                    <div className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-[#141815] p-4 transition-colors duration-300 hover:border-[#c9a96e]/40 sm:p-6">
-                      <span className="mb-3 block text-xs font-semibold tracking-widest text-[#c9a96e]">
-                        STEP {step.number}
-                      </span>
-
-                      <h3 className="font-serif text-lg leading-snug text-[#f3f0e8] sm:text-xl">
-                        {step.title}
-                      </h3>
-
-                      <p className="mt-2 text-xs leading-6 text-[#a7a99f] sm:text-sm">
-                        {step.description}
-                      </p>
-                    </div>
-
-                    <div className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border border-[#c9a96e]/60 bg-[#111512] text-[#c9a96e] shadow-[0_0_20px_rgba(201,169,110,0.12)] sm:size-14">
-                      <Icon size={21} strokeWidth={1.6} />
-
-                      <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-[#c9a96e] text-[9px] font-bold text-[#0b0d0c]">
-                        {step.number}
-                      </span>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-        </div> */}
-
-
         {/* Mobile and tablet winding journey */}
         <div className="relative mx-auto max-w-xl lg:hidden">
           {/* Continuous S-shaped route */}
@@ -216,10 +165,7 @@ export default function ApproachSection() {
             aria-hidden="true"
           >
             <path
-              d="M 88 110
-         C 88 210, 12 250, 12 370
-         S 88 510, 88 630
-         S 12 770, 12 890"
+              d="M 88 70 C 88 150, 12 180, 12 270 S 88 390, 88 470 S 12 590, 12 670 S 88 790, 88 900"
               stroke="white"
               strokeOpacity="0.07"
               strokeWidth="5"
@@ -228,10 +174,7 @@ export default function ApproachSection() {
             />
 
             <path
-              d="M 88 110
-         C 88 210, 12 250, 12 370
-         S 88 510, 88 630
-         S 12 770, 12 890"
+              d="M 88 70 C 88 150, 12 180, 12 270 S 88 390, 88 470 S 12 590, 12 670 S 88 790, 88 900"
               stroke="#c9a96e"
               strokeOpacity="0.8"
               strokeWidth="1.5"
