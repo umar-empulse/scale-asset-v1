@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -7,7 +7,6 @@ import {
   Leaf,
   Sparkles,
   Target,
-  X,
   Building2,
   Handshake,
   KeyRound,
@@ -33,6 +32,7 @@ import LocationsSection from "./location";
 import PropertyPortfolioSection from "./PropertyPortfolioSection";
 import ApproachSection from "@/components/site/approach-section";
 import { LeadEnquiryModal } from "@/components/site/lead-enquiry-modal";
+import ProjectsPage from "./projects";
 
 const heroSlides = [
   {
@@ -85,11 +85,6 @@ export default function HomePage() {
         block: "start",
       });
     });
-  }
-
-  function handleLeadSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    scrollToProjects();
   }
 
   useEffect(() => {
@@ -217,9 +212,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-
-
 
         <section
           id="about"
@@ -473,7 +465,30 @@ export default function HomePage() {
 
 
         {/* Property Portfolio */}
-        <PropertyPortfolioSection />
+        <div id="projects-section" className="scroll-mt-24">
+          <PropertyPortfolioSection />
+        </div>
+      
+        <div id="projects-section" className="scroll-mt-24">
+          <ProjectsPage />
+        </div>
+
+        <section
+          id="projects-section"
+          className="scroll-mt-24 bg-[#0c0f0d] py-20 sm:py-24 lg:py-28"
+        >
+          <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-14">
+            <SectionHeading
+              eyebrow="Our projects"
+              title="Explore our latest developments."
+              description="Discover selected residential and real estate projects from Scale Asset."
+            />
+
+            <div className="mt-10 sm:mt-14">
+              <ProjectGrid />
+            </div>
+          </div>
+        </section>
 
         <section className="bg-[#0c0f0d] pt-12 sm:py-12 lg:py-16">
           <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-14">

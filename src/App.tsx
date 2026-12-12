@@ -8,7 +8,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import HomePage from "@/routes/index";
+import HomePage from "@/routes/HomePage";
 import AboutPage from "@/routes/about";
 import LocationsPage from "@/routes/location";
 import ProjectsPage from "@/routes/projects";
