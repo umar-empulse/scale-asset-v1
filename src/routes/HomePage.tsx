@@ -469,11 +469,11 @@ export default function HomePage() {
           <PropertyPortfolioSection />
         </div>
       
-        <div id="projects-section" className="scroll-mt-24">
+        {/* <div id="projects-section" className="scroll-mt-24">
           <ProjectsPage />
-        </div>
+        </div> */}
 
-        <section
+        {/* <section
           id="projects-section"
           className="scroll-mt-24 bg-[#0c0f0d] py-20 sm:py-24 lg:py-28"
         >
@@ -488,7 +488,7 @@ export default function HomePage() {
               <ProjectGrid />
             </div>
           </div>
-        </section>
+        </section> */}
 
         <section className="bg-[#0c0f0d] pt-12 sm:py-12 lg:py-16">
           <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-14">

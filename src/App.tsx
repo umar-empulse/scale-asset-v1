@@ -29,11 +29,11 @@ const pageMetadata: Record<
     description:
       "Learn about Scale Asset and our approach to property buying, selling, rentals and real estate partnerships.",
   },
-  "/projects": {
-    title: "Our Projects | Scale Asset",
-    description:
-      "Explore residential, commercial and investment property opportunities with Scale Asset.",
-  },
+  // "/projects": {
+  //   title: "Our Projects | Scale Asset",
+  //   description:
+  //     "Explore residential, commercial and investment property opportunities with Scale Asset.",
+  // },
   "/contact": {
     title: "Contact Us | Scale Asset",
     description:
@@ -141,7 +141,7 @@ const router = createBrowserRouter([
       { path: "/", element: <HomePage /> },
       { path: "/about", element: <AboutPage /> },
       { path: "/locations", element: <LocationsPage /> },
-      { path: "/projects", element: <ProjectsPage /> },
+      // { path: "/projects", element: <ProjectsPage /> },
       { path: "/projects/:slug", element: <ProjectDetailsPage /> },
       { path: "/contact", element: <ContactSection /> },
       { path: "*", element: <NotFoundPage /> },
