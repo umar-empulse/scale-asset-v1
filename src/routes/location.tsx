@@ -3,20 +3,40 @@ import { MapPin, ArrowUpRight } from "lucide-react";
 
 const locations = [
   {
-    name: "North Bangalore",
-    areas: "Devanahalli · Yelahanka",
+    name: "North Bengaluru",
+    areas: "Devanahalli · Yelahanka · Hebbal",
   },
   {
-    name: "East Bangalore",
-    areas: "Whitefield · Sarjapur Road",
+    name: "North-East Bengaluru",
+    areas: "Thanisandra · Hennur · Kalyan Nagar",
   },
   {
-    name: "North-West Bangalore",
-    areas: "Yeshwanthpur · Nagasandra",
+    name: "East Bengaluru",
+    areas: "Whitefield · KR Puram · Hoodi",
   },
   {
-    name: "South Bangalore",
-    areas: "Electronic City · Kanakapura Road",
+    name: "South-East Bengaluru",
+    areas: "Sarjapur Road · Bellandur · Electronic City",
+  },
+  {
+    name: "South Bengaluru",
+    areas: "JP Nagar · Bannerghatta Road · Kanakapura Road",
+  },
+  {
+    name: "South-West Bengaluru",
+    areas: "Uttarahalli · RR Nagar · Kengeri",
+  },
+  {
+    name: "West Bengaluru",
+    areas: "Rajajinagar · Vijayanagar · Nagarbhavi",
+  },
+  {
+    name: "North-West Bengaluru",
+    areas: "Yeshwanthpur · Peenya · Nagasandra",
+  },
+  {
+    name: "Central Bengaluru",
+    areas: "MG Road · Vasanth Nagar · Shivajinagar",
   },
 ];
 
@@ -24,37 +44,41 @@ export default function LocationsSection() {
   return (
     <section
       id="locations"
-      className="bg-[#0b0d0c] py-6 sm:py-24 lg:py-28"
+      aria-labelledby="locations-heading"
+      className="bg-[#0b0d0c] py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+
         {/* Section heading */}
-        <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
+        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14 lg:mb-16">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c9a96e]">
             Areas We Cover
           </span>
 
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-[#f3f0e8] sm:text-4xl lg:text-5xl">
+          <h2
+            id="locations-heading"
+            className="mt-4 font-serif text-3xl leading-tight text-[#f3f0e8] sm:text-4xl lg:text-5xl"
+          >
             Explore Properties Across{" "}
-            <span className="text-[#c9a96e]">Bangalore</span>
+            <span className="text-[#c9a96e]">Bengaluru</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#a7a99f] sm:text-base">
-            Looking for a property in Bangalore? Explore the areas
-            where we help you find suitable homes, plots and
-            investment opportunities.
+            Explore residential, commercial and land opportunities
+            across Bengaluru's key neighbourhoods and growing areas.
           </p>
         </div>
 
         {/* Location cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {locations.map((location) => (
             <article
               key={location.name}
-              className="group flex min-h-40 flex-col justify-between border border-white/10 bg-[#141815] py-4 px-5 transition-all duration-300 -translate-y-1 hover:border-[#c9a96e]/50 hover:bg-[#191e1a] sm:min-h-52 sm:p-7"
+              className="group flex min-h-44 flex-col justify-between border border-white/10 bg-[#141815] px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a96e]/50 hover:bg-[#191e1a] sm:min-h-48 sm:p-7"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#a7a99f]">
-                  Bangalore
+                  Bengaluru
                 </span>
 
                 <MapPin
