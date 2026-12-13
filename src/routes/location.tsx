@@ -40,6 +40,14 @@ const locations = [
   },
 ];
 
+// src / App.tsx
+// src / main.tsx
+// src / routes / HomePage.tsx
+// src / components / site / site - shell.tsx
+// vite.config.ts
+// package.json
+// index.html
+
 export default function LocationsSection() {
   return (
     <section
